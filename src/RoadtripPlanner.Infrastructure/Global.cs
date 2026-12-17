@@ -1,0 +1,10 @@
+global using System.Text.Json.Serialization;
+global using Microsoft.EntityFrameworkCore;
+global using RoadtripPlanner.Application.Abstractions.Interfaces;
+global using RoadtripPlanner.Application.Dto;
+global using RoadtripPlanner.Domain.Countries;
+global using RoadtripPlanner.Infrastructure.Persistence;
+global using RoadtripPlanner.Application.Abstractions;
+global using RoadtripPlanner.Application.Exception;
+global using RoadtripPlanner.Domain.Roadtrips;
+global using RoadtripCountry = RoadtripPlanner.Infrastructure.Persistence.Entities.RoadtripCountry;

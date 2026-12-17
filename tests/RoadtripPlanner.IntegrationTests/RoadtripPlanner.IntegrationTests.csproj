@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><IsTestProject>true</IsTestProject><IsPackable>false</IsPackable><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/RoadtripPlanner.Api/RoadtripPlanner.Api.csproj" />
+    <ProjectReference Include="../../src/RoadtripPlanner.Infrastructure/RoadtripPlanner.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/RoadtripPlanner.Application/RoadtripPlanner.Application.csproj" />
+    <ProjectReference Include="../../src/RoadtripPlanner.Domain/RoadtripPlanner.Domain.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Testcontainers.PostgreSql" />
+    <PackageReference Include="Moq" />
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <Using Include="Xunit" />
+    <Using Include="RoadtripPlanner.Tests.Common.TestData" Static="true" />
+    <Compile Include="../Common/TestData.cs" Link="Common/TestData.cs" />
+    <None Update="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <ProjectReference Include="../../src/RoadtripPlanner.Application/RoadtripPlanner.Application.csproj" />
+    <ProjectReference Include="../../src/RoadtripPlanner.Infrastructure/RoadtripPlanner.Infrastructure.csproj" />
+    <ProjectReference Include="../../src/RoadtripPlanner.Domain/RoadtripPlanner.Domain.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

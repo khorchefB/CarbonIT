@@ -1,0 +1,1246 @@
+[
+  {
+    "name": {
+      "common": "France",
+      "official": "French Republic"
+    },
+    "cca2": "FR",
+    "cca3": "FRA",
+    "capital": [
+      "Paris"
+    ],
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "population": 69081996,
+    "area": 543908,
+    "flag": {
+      "png": "https://flagcdn.com/w320/fr.png"
+    },
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": "euro",
+        "symbol": "€"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Spain",
+      "official": "Kingdom of Spain"
+    },
+    "cca2": "ES",
+    "cca3": "ESP",
+    "capital": [
+      "Madrid"
+    ],
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "population": 49570725,
+    "area": 505992,
+    "flag": {
+      "png": "https://flagcdn.com/w320/es.png"
+    },
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": "euro",
+        "symbol": "€"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Portugal",
+      "official": "Portuguese Republic"
+    },
+    "cca2": "PT",
+    "cca3": "PRT",
+    "capital": [
+      "Lisbon"
+    ],
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "population": 10749635,
+    "area": 92090,
+    "flag": {
+      "png": "https://flagcdn.com/w320/pt.png"
+    },
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": "euro",
+        "symbol": "€"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Italy",
+      "official": "Italian Republic"
+    },
+    "cca2": "IT",
+    "cca3": "ITA",
+    "capital": [
+      "Rome"
+    ],
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "population": 58915561,
+    "area": 301336,
+    "flag": {
+      "png": "https://flagcdn.com/w320/it.png"
+    },
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": "euro",
+        "symbol": "€"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Germany",
+      "official": "Federal Republic of Germany"
+    },
+    "cca2": "DE",
+    "cca3": "DEU",
+    "capital": [
+      "Berlin"
+    ],
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "population": 83491249,
+    "area": 357114,
+    "flag": {
+      "png": "https://flagcdn.com/w320/de.png"
+    },
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": "euro",
+        "symbol": "€"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Belgium",
+      "official": "Kingdom of Belgium"
+    },
+    "cca2": "BE",
+    "cca3": "BEL",
+    "capital": [
+      "Brussels"
+    ],
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "population": 11825551,
+    "area": 30689,
+    "flag": {
+      "png": "https://flagcdn.com/w320/be.png"
+    },
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": "euro",
+        "symbol": "€"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Netherlands",
+      "official": "Kingdom of the Netherlands"
+    },
+    "cca2": "NL",
+    "cca3": "NLD",
+    "capital": [
+      "Amsterdam"
+    ],
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "population": 17100715,
+    "area": 41865,
+    "flag": {
+      "png": "https://flagcdn.com/w320/nl.png"
+    },
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": "euro",
+        "symbol": "€"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Switzerland",
+      "official": "Swiss Confederation"
+    },
+    "cca2": "CH",
+    "cca3": "CHE",
+    "capital": [
+      "Bern"
+    ],
+    "region": "Europe",
+    "subregion": "Western Europe",
+    "population": 9060598,
+    "area": 41291,
+    "flag": {
+      "png": "https://flagcdn.com/w320/ch.png"
+    },
+    "currencies": [
+      {
+        "code": "CHF",
+        "name": "Swiss franc",
+        "symbol": "Fr."
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Austria",
+      "official": "Republic of Austria"
+    },
+    "cca2": "AT",
+    "cca3": "AUT",
+    "capital": [
+      "Vienna"
+    ],
+    "region": "Europe",
+    "subregion": "Central Europe",
+    "population": 9110079,
+    "area": 83879,
+    "flag": {
+      "png": "https://flagcdn.com/w320/at.png"
+    },
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": "euro",
+        "symbol": "€"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "United Kingdom",
+      "official": "United Kingdom of Great Britain and Northern Ireland"
+    },
+    "cca2": "GB",
+    "cca3": "GBR",
+    "capital": [
+      "London"
+    ],
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "population": 67326569,
+    "area": 244376,
+    "flag": {
+      "png": "https://flagcdn.com/w320/gb.png"
+    },
+    "currencies": [
+      {
+        "code": "GBP",
+        "name": "British pound",
+        "symbol": "£"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Ireland",
+      "official": "Republic of Ireland"
+    },
+    "cca2": "IE",
+    "cca3": "IRL",
+    "capital": [
+      "Dublin"
+    ],
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "population": 5458600,
+    "area": 70273,
+    "flag": {
+      "png": "https://flagcdn.com/w320/ie.png"
+    },
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": "euro",
+        "symbol": "€"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Poland",
+      "official": "Republic of Poland"
+    },
+    "cca2": "PL",
+    "cca3": "POL",
+    "capital": [
+      "Warsaw"
+    ],
+    "region": "Europe",
+    "subregion": "Central Europe",
+    "population": 37563071,
+    "area": 312679,
+    "flag": {
+      "png": "https://flagcdn.com/w320/pl.png"
+    },
+    "currencies": [
+      {
+        "code": "PLN",
+        "name": "Polish złoty",
+        "symbol": "zł"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Greece",
+      "official": "Hellenic Republic"
+    },
+    "cca2": "GR",
+    "cca3": "GRC",
+    "capital": [
+      "Athens"
+    ],
+    "region": "Europe",
+    "subregion": "Southern Europe",
+    "population": 10372335,
+    "area": 131990,
+    "flag": {
+      "png": "https://flagcdn.com/w320/gr.png"
+    },
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": "euro",
+        "symbol": "€"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Sweden",
+      "official": "Kingdom of Sweden"
+    },
+    "cca2": "SE",
+    "cca3": "SWE",
+    "capital": [
+      "Stockholm"
+    ],
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "population": 10610485,
+    "area": 450295,
+    "flag": {
+      "png": "https://flagcdn.com/w320/se.png"
+    },
+    "currencies": [
+      {
+        "code": "SEK",
+        "name": "Swedish krona",
+        "symbol": "kr"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Norway",
+      "official": "Kingdom of Norway"
+    },
+    "cca2": "NO",
+    "cca3": "NOR",
+    "capital": [
+      "Oslo"
+    ],
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "population": 5601049,
+    "area": 386224,
+    "flag": {
+      "png": "https://flagcdn.com/w320/no.png"
+    },
+    "currencies": [
+      {
+        "code": "NOK",
+        "name": "Norwegian krone",
+        "symbol": "kr"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Iceland",
+      "official": "Iceland"
+    },
+    "cca2": "IS",
+    "cca3": "ISL",
+    "capital": [
+      "Reykjavik"
+    ],
+    "region": "Europe",
+    "subregion": "Northern Europe",
+    "population": 364260,
+    "area": 103000,
+    "flag": {
+      "png": "https://flagcdn.com/w320/is.png"
+    },
+    "currencies": [
+      {
+        "code": "ISK",
+        "name": "Icelandic króna",
+        "symbol": "kr"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Croatia",
+      "official": "Republic of Croatia"
+    },
+    "cca2": "HR",
+    "cca3": "HRV",
+    "capital": [
+      "Zagreb"
+    ],
+    "region": "Europe",
+    "subregion": "Southeast Europe",
+    "population": 3866233,
+    "area": 56594,
+    "flag": {
+      "png": "https://flagcdn.com/w320/hr.png"
+    },
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": "euro",
+        "symbol": "€"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Czechia",
+      "official": "Czech Republic"
+    },
+    "cca2": "CZ",
+    "cca3": "CZE",
+    "capital": [
+      "Prague"
+    ],
+    "region": "Europe",
+    "subregion": "Central Europe",
+    "population": 10900555,
+    "area": 78865,
+    "flag": {
+      "png": "https://flagcdn.com/w320/cz.png"
+    },
+    "currencies": [
+      {
+        "code": "CZK",
+        "name": "Czech koruna",
+        "symbol": "Kč"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Morocco",
+      "official": "Kingdom of Morocco"
+    },
+    "cca2": "MA",
+    "cca3": "MAR",
+    "capital": [
+      "Rabat"
+    ],
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "population": 37493183,
+    "area": 446550,
+    "flag": {
+      "png": "https://flagcdn.com/w320/ma.png"
+    },
+    "currencies": [
+      {
+        "code": "MAD",
+        "name": "Moroccan dirham",
+        "symbol": "د.م."
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Algeria",
+      "official": "People's Democratic Republic of Algeria"
+    },
+    "cca2": "DZ",
+    "cca3": "DZA",
+    "capital": [
+      "Algiers"
+    ],
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "population": 47400000,
+    "area": 2381741,
+    "flag": {
+      "png": "https://flagcdn.com/w320/dz.png"
+    },
+    "currencies": [
+      {
+        "code": "DZD",
+        "name": "Algerian dinar",
+        "symbol": "د.ج"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Tunisia",
+      "official": "Tunisian Republic"
+    },
+    "cca2": "TN",
+    "cca3": "TUN",
+    "capital": [
+      "Tunis"
+    ],
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "population": 11565204,
+    "area": 163610,
+    "flag": {
+      "png": "https://flagcdn.com/w320/tn.png"
+    },
+    "currencies": [
+      {
+        "code": "TND",
+        "name": "Tunisian dinar",
+        "symbol": "د.ت"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Egypt",
+      "official": "Arab Republic of Egypt"
+    },
+    "cca2": "EG",
+    "cca3": "EGY",
+    "capital": [
+      "Cairo"
+    ],
+    "region": "Africa",
+    "subregion": "Northern Africa",
+    "population": 107868296,
+    "area": 1002450,
+    "flag": {
+      "png": "https://flagcdn.com/w320/eg.png"
+    },
+    "currencies": [
+      {
+        "code": "EGP",
+        "name": "Egyptian pound",
+        "symbol": "£"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Senegal",
+      "official": "Republic of Senegal"
+    },
+    "cca2": "SN",
+    "cca3": "SEN",
+    "capital": [
+      "Dakar"
+    ],
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "population": 18847519,
+    "area": 196722,
+    "flag": {
+      "png": "https://flagcdn.com/w320/sn.png"
+    },
+    "currencies": [
+      {
+        "code": "XOF",
+        "name": "West African CFA franc",
+        "symbol": "Fr"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Nigeria",
+      "official": "Federal Republic of Nigeria"
+    },
+    "cca2": "NG",
+    "cca3": "NGA",
+    "capital": [
+      "Abuja"
+    ],
+    "region": "Africa",
+    "subregion": "Western Africa",
+    "population": 236747130,
+    "area": 923768,
+    "flag": {
+      "png": "https://flagcdn.com/w320/ng.png"
+    },
+    "currencies": [
+      {
+        "code": "NGN",
+        "name": "Nigerian naira",
+        "symbol": "₦"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Kenya",
+      "official": "Republic of Kenya"
+    },
+    "cca2": "KE",
+    "cca3": "KEN",
+    "capital": [
+      "Nairobi"
+    ],
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "population": 53330978,
+    "area": 580367,
+    "flag": {
+      "png": "https://flagcdn.com/w320/ke.png"
+    },
+    "currencies": [
+      {
+        "code": "KES",
+        "name": "Kenyan shilling",
+        "symbol": "Sh"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "South Africa",
+      "official": "Republic of South Africa"
+    },
+    "cca2": "ZA",
+    "cca3": "ZAF",
+    "capital": [
+      "Pretoria",
+      "Bloemfontein",
+      "Cape Town"
+    ],
+    "region": "Africa",
+    "subregion": "Southern Africa",
+    "population": 63015904,
+    "area": 1221037,
+    "flag": {
+      "png": "https://flagcdn.com/w320/za.png"
+    },
+    "currencies": [
+      {
+        "code": "ZAR",
+        "name": "South African rand",
+        "symbol": "R"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Madagascar",
+      "official": "Republic of Madagascar"
+    },
+    "cca2": "MG",
+    "cca3": "MDG",
+    "capital": [
+      "Antananarivo"
+    ],
+    "region": "Africa",
+    "subregion": "Eastern Africa",
+    "population": 31964956,
+    "area": 587041,
+    "flag": {
+      "png": "https://flagcdn.com/w320/mg.png"
+    },
+    "currencies": [
+      {
+        "code": "MGA",
+        "name": "Malagasy ariary",
+        "symbol": "Ar"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Turkey",
+      "official": "Republic of Turkey"
+    },
+    "cca2": "TR",
+    "cca3": "TUR",
+    "capital": [
+      "Ankara"
+    ],
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "population": 86092168,
+    "area": 783562,
+    "flag": {
+      "png": "https://flagcdn.com/w320/tr.png"
+    },
+    "currencies": [
+      {
+        "code": "TRY",
+        "name": "Turkish lira",
+        "symbol": "₺"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Japan",
+      "official": "Japan"
+    },
+    "cca2": "JP",
+    "cca3": "JPN",
+    "capital": [
+      "Tokyo"
+    ],
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "population": 122950000,
+    "area": 377930,
+    "flag": {
+      "png": "https://flagcdn.com/w320/jp.png"
+    },
+    "currencies": [
+      {
+        "code": "JPY",
+        "name": "Japanese yen",
+        "symbol": "¥"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "China",
+      "official": "People's Republic of China"
+    },
+    "cca2": "CN",
+    "cca3": "CHN",
+    "capital": [
+      "Beijing"
+    ],
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "population": 1404890000,
+    "area": 9706961,
+    "flag": {
+      "png": "https://flagcdn.com/w320/cn.png"
+    },
+    "currencies": [
+      {
+        "code": "CNY",
+        "name": "Chinese yuan",
+        "symbol": "¥"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "India",
+      "official": "Republic of India"
+    },
+    "cca2": "IN",
+    "cca3": "IND",
+    "capital": [
+      "New Delhi"
+    ],
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "population": 1428627663,
+    "area": 3287263,
+    "flag": {
+      "png": "https://flagcdn.com/w320/in.png"
+    },
+    "currencies": [
+      {
+        "code": "INR",
+        "name": "Indian rupee",
+        "symbol": "₹"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "South Korea",
+      "official": "Republic of Korea"
+    },
+    "cca2": "KR",
+    "cca3": "KOR",
+    "capital": [
+      "Seoul"
+    ],
+    "region": "Asia",
+    "subregion": "Eastern Asia",
+    "population": 52081799,
+    "area": 100210,
+    "flag": {
+      "png": "https://flagcdn.com/w320/kr.png"
+    },
+    "currencies": [
+      {
+        "code": "KRW",
+        "name": "South Korean won",
+        "symbol": "₩"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Thailand",
+      "official": "Kingdom of Thailand"
+    },
+    "cca2": "TH",
+    "cca3": "THA",
+    "capital": [
+      "Bangkok"
+    ],
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "population": 65975198,
+    "area": 513120,
+    "flag": {
+      "png": "https://flagcdn.com/w320/th.png"
+    },
+    "currencies": [
+      {
+        "code": "THB",
+        "name": "Thai baht",
+        "symbol": "฿"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Vietnam",
+      "official": "Socialist Republic of Vietnam"
+    },
+    "cca2": "VN",
+    "cca3": "VNM",
+    "capital": [
+      "Hanoi"
+    ],
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "population": 102300000,
+    "area": 331212,
+    "flag": {
+      "png": "https://flagcdn.com/w320/vn.png"
+    },
+    "currencies": [
+      {
+        "code": "VND",
+        "name": "Vietnamese đồng",
+        "symbol": "₫"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Indonesia",
+      "official": "Republic of Indonesia"
+    },
+    "cca2": "ID",
+    "cca3": "IDN",
+    "capital": [
+      "Jakarta"
+    ],
+    "region": "Asia",
+    "subregion": "South-Eastern Asia",
+    "population": 284438782,
+    "area": 1904569,
+    "flag": {
+      "png": "https://flagcdn.com/w320/id.png"
+    },
+    "currencies": [
+      {
+        "code": "IDR",
+        "name": "Indonesian rupiah",
+        "symbol": "Rp"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Israel",
+      "official": "State of Israel"
+    },
+    "cca2": "IL",
+    "cca3": "ISR",
+    "capital": [
+      "Jerusalem"
+    ],
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "population": 10147200,
+    "area": 21937,
+    "flag": {
+      "png": "https://flagcdn.com/w320/il.png"
+    },
+    "currencies": [
+      {
+        "code": "ILS",
+        "name": "Israeli new shekel",
+        "symbol": "₪"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "United Arab Emirates",
+      "official": "United Arab Emirates"
+    },
+    "cca2": "AE",
+    "cca3": "ARE",
+    "capital": [
+      "Abu Dhabi"
+    ],
+    "region": "Asia",
+    "subregion": "Western Asia",
+    "population": 11027129,
+    "area": 83600,
+    "flag": {
+      "png": "https://flagcdn.com/w320/ae.png"
+    },
+    "currencies": [
+      {
+        "code": "AED",
+        "name": "United Arab Emirates dirham",
+        "symbol": "د.إ"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Sri Lanka",
+      "official": "Democratic Socialist Republic of Sri Lanka"
+    },
+    "cca2": "LK",
+    "cca3": "LKA",
+    "capital": [
+      "Sri Jayawardenepura Kotte"
+    ],
+    "region": "Asia",
+    "subregion": "Southern Asia",
+    "population": 23300000,
+    "area": 65610,
+    "flag": {
+      "png": "https://flagcdn.com/w320/lk.png"
+    },
+    "currencies": [
+      {
+        "code": "LKR",
+        "name": "Sri Lankan rupee",
+        "symbol": "Rs   රු"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "United States",
+      "official": "United States of America"
+    },
+    "cca2": "US",
+    "cca3": "USA",
+    "capital": [
+      "Washington, D.C."
+    ],
+    "region": "Americas",
+    "subregion": "North America",
+    "population": 341784857,
+    "area": 9525067,
+    "flag": {
+      "png": "https://flagcdn.com/w320/us.png"
+    },
+    "currencies": [
+      {
+        "code": "USD",
+        "name": "United States dollar",
+        "symbol": "$"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Canada",
+      "official": "Canada"
+    },
+    "cca2": "CA",
+    "cca3": "CAN",
+    "capital": [
+      "Ottawa"
+    ],
+    "region": "Americas",
+    "subregion": "North America",
+    "population": 41575585,
+    "area": 9984670,
+    "flag": {
+      "png": "https://flagcdn.com/w320/ca.png"
+    },
+    "currencies": [
+      {
+        "code": "CAD",
+        "name": "Canadian dollar",
+        "symbol": "$"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Mexico",
+      "official": "United Mexican States"
+    },
+    "cca2": "MX",
+    "cca3": "MEX",
+    "capital": [
+      "Mexico City"
+    ],
+    "region": "Americas",
+    "subregion": "North America",
+    "population": 131946900,
+    "area": 1964375,
+    "flag": {
+      "png": "https://flagcdn.com/w320/mx.png"
+    },
+    "currencies": [
+      {
+        "code": "MXN",
+        "name": "Mexican peso",
+        "symbol": "$"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Brazil",
+      "official": "Federative Republic of Brazil"
+    },
+    "cca2": "BR",
+    "cca3": "BRA",
+    "capital": [
+      "Brasília"
+    ],
+    "region": "Americas",
+    "subregion": "South America",
+    "population": 213421037,
+    "area": 8515767,
+    "flag": {
+      "png": "https://flagcdn.com/w320/br.png"
+    },
+    "currencies": [
+      {
+        "code": "BRL",
+        "name": "Brazilian real",
+        "symbol": "R$"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Argentina",
+      "official": "Argentine Republic"
+    },
+    "cca2": "AR",
+    "cca3": "ARG",
+    "capital": [
+      "Buenos Aires"
+    ],
+    "region": "Americas",
+    "subregion": "South America",
+    "population": 46735004,
+    "area": 2780085,
+    "flag": {
+      "png": "https://flagcdn.com/w320/ar.png"
+    },
+    "currencies": [
+      {
+        "code": "ARS",
+        "name": "Argentine peso",
+        "symbol": "$"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Chile",
+      "official": "Republic of Chile"
+    },
+    "cca2": "CL",
+    "cca3": "CHL",
+    "capital": [
+      "Santiago"
+    ],
+    "region": "Americas",
+    "subregion": "South America",
+    "population": 19629588,
+    "area": 756102,
+    "flag": {
+      "png": "https://flagcdn.com/w320/cl.png"
+    },
+    "currencies": [
+      {
+        "code": "CLP",
+        "name": "Chilean peso",
+        "symbol": "$"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Peru",
+      "official": "Republic of Peru"
+    },
+    "cca2": "PE",
+    "cca3": "PER",
+    "capital": [
+      "Lima"
+    ],
+    "region": "Americas",
+    "subregion": "South America",
+    "population": 34352720,
+    "area": 1285216,
+    "flag": {
+      "png": "https://flagcdn.com/w320/pe.png"
+    },
+    "currencies": [
+      {
+        "code": "PEN",
+        "name": "Peruvian sol",
+        "symbol": "S/ "
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Colombia",
+      "official": "Republic of Colombia"
+    },
+    "cca2": "CO",
+    "cca3": "COL",
+    "capital": [
+      "Bogotá"
+    ],
+    "region": "Americas",
+    "subregion": "South America",
+    "population": 52695952,
+    "area": 1141748,
+    "flag": {
+      "png": "https://flagcdn.com/w320/co.png"
+    },
+    "currencies": [
+      {
+        "code": "COP",
+        "name": "Colombian peso",
+        "symbol": "$"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Bolivia",
+      "official": "Plurinational State of Bolivia"
+    },
+    "cca2": "BO",
+    "cca3": "BOL",
+    "capital": [
+      "Sucre"
+    ],
+    "region": "Americas",
+    "subregion": "South America",
+    "population": 11365333,
+    "area": 1098581,
+    "flag": {
+      "png": "https://flagcdn.com/w320/bo.png"
+    },
+    "currencies": [
+      {
+        "code": "BOB",
+        "name": "Bolivian boliviano",
+        "symbol": "Bs."
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Australia",
+      "official": "Commonwealth of Australia"
+    },
+    "cca2": "AU",
+    "cca3": "AUS",
+    "capital": [
+      "Canberra"
+    ],
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "population": 27840775,
+    "area": 7688287,
+    "flag": {
+      "png": "https://flagcdn.com/w320/au.png"
+    },
+    "currencies": [
+      {
+        "code": "AUD",
+        "name": "Australian dollar",
+        "symbol": "$"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "New Zealand",
+      "official": "New Zealand"
+    },
+    "cca2": "NZ",
+    "cca3": "NZL",
+    "capital": [
+      "Wellington"
+    ],
+    "region": "Oceania",
+    "subregion": "Australia and New Zealand",
+    "population": 5307800,
+    "area": 268838,
+    "flag": {
+      "png": "https://flagcdn.com/w320/nz.png"
+    },
+    "currencies": [
+      {
+        "code": "NZD",
+        "name": "New Zealand dollar",
+        "symbol": "$"
+      }
+    ]
+  },
+  {
+    "name": {
+      "common": "Antarctica",
+      "official": "Antarctica"
+    },
+    "cca2": "AQ",
+    "cca3": "ATA",
+    "capital": [],
+    "region": "Antarctic",
+    "subregion": "",
+    "population": 3300,
+    "area": 14000000,
+    "flag": {
+      "png": "https://flagcdn.com/w320/aq.png"
+    },
+    "currencies": []
+  }
+]

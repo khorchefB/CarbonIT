@@ -1,0 +1,38 @@
+@baseUrl = http://localhost:8080
+@userId = alice
+
+### Public catalog
+GET {{baseUrl}}/api/countries?page=1&pageSize=10
+
+### Read my itinerary
+GET {{baseUrl}}/api/roadtrip
+X-User-ID: {{userId}}
+
+### Replace all countries
+PUT {{baseUrl}}/api/roadtrip
+X-User-ID: {{userId}}
+Content-Type: application/json
+
+{"countries": ["FRA", "ESP"]}
+
+### Append a country
+POST {{baseUrl}}/api/roadtrip/countries
+X-User-ID: {{userId}}
+Content-Type: application/json
+
+{"cca3":"ITA"}
+
+### Remove one country
+DELETE {{baseUrl}}/api/roadtrip/countries/ESP
+X-User-ID: {{userId}}
+
+### Verify other user cannot see Alice's itinerary under their own identity
+GET {{baseUrl}}/api/roadtrip
+X-User-ID: bob
+
+### Invalid replacement (must preserve existing state)
+PUT {{baseUrl}}/api/roadtrip
+X-User-ID: {{userId}}
+Content-Type: application/json
+
+{"countries":["FRA","ZZZ"]}

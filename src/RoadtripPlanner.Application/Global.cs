@@ -1,0 +1,11 @@
+global using RoadtripPlanner.Application.Abstractions.Commands;
+global using RoadtripPlanner.Application.Abstractions.Interfaces;
+global using RoadtripPlanner.Application.Abstractions.Queries;
+global using RoadtripPlanner.Application.Dto;
+global using RoadtripPlanner.Application.Exception;
+global using RoadtripPlanner.Domain.Countries;
+global using RoadtripPlanner.Domain.Roadtrips;
+global using Microsoft.Extensions.DependencyInjection;
+global using RoadtripPlanner.Application.Countries.Queries;
+global using RoadtripPlanner.Application.Roadtrips.Commands;
+global using RoadtripPlanner.Application.Roadtrips.Queries;

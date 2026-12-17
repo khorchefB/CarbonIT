@@ -1,0 +1,58 @@
+services:
+  db:
+    container_name: roadtrip-planner-database
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: roadtrip_planner
+      POSTGRES_USER: roadtrip
+      POSTGRES_PASSWORD: roadtrip_dev
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - roadtrip-planner-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U roadtrip -d roadtrip_planner"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  db-test:
+    container_name: roadtrip-planner-test-database
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: roadtrip_planner_tests
+      POSTGRES_USER: roadtrip
+      POSTGRES_PASSWORD: roadtrip_test
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U roadtrip -d roadtrip_planner_tests"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  tests:
+    container_name: roadtrip-planner-test-runner
+    build:
+      context: .
+      target: tests
+    environment:
+      ROADTRIP_TEST_CONNECTION_STRING: Host=db-test;Database=roadtrip_planner_tests;Username=roadtrip;Password=roadtrip_test
+    depends_on:
+      db-test:
+        condition: service_healthy
+  api:
+    container_name: roadtrip-planner-api
+    build:
+      context: .
+      target: api
+    environment:
+      ConnectionStrings__Roadtrip: Host=db;Database=roadtrip_planner;Username=roadtrip;Password=roadtrip_dev
+      ASPNETCORE_ENVIRONMENT: Production
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+      tests:
+        condition: service_completed_successfully
+volumes:
+  roadtrip-planner-postgres-data:

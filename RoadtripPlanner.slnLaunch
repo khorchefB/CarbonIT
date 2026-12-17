@@ -1,0 +1,11 @@
+[
+  {
+    "Name": "Roadtrip Planner - Local API",
+    "Projects": [
+      {
+        "Path": "src\\RoadtripPlanner.Api\\RoadtripPlanner.Api.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

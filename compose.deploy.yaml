@@ -1,0 +1,39 @@
+services:
+  db:
+    container_name: roadtrip-planner-database
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: roadtrip_planner
+      POSTGRES_USER: roadtrip
+      POSTGRES_PASSWORD: ${ROADTRIP_DB_PASSWORD:-roadtrip_dev}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - roadtrip-planner-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U roadtrip -d roadtrip_planner"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  api:
+    container_name: roadtrip-planner-api
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: api
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+      ConnectionStrings__Roadtrip: "Host=db;Port=5432;Database=roadtrip_planner;Username=roadtrip;Password=${ROADTRIP_DB_PASSWORD:-roadtrip_dev}"
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  roadtrip-planner-postgres-data:

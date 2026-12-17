@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RoadtripPlanner.Domain/RoadtripPlanner.Domain.csproj" />
+    <Project Path="src/RoadtripPlanner.Application/RoadtripPlanner.Application.csproj" />
+    <Project Path="src/RoadtripPlanner.Infrastructure/RoadtripPlanner.Infrastructure.csproj" />
+    <Project Path="src/RoadtripPlanner.Api/RoadtripPlanner.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RoadtripPlanner.Domain.UnitTests/RoadtripPlanner.Domain.UnitTests.csproj" />
+    <Project Path="tests/RoadtripPlanner.Application.UnitTests/RoadtripPlanner.Application.UnitTests.csproj" />
+    <Project Path="tests/RoadtripPlanner.IntegrationTests/RoadtripPlanner.IntegrationTests.csproj" />
+  </Folder>
+</Solution>
