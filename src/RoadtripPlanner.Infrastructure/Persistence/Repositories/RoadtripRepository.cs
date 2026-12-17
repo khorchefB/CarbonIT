@@ -1,3 +1,5 @@
+using Roadtrip = RoadtripPlanner.Domain.Roadtrips.Roadtrip;
+
 namespace RoadtripPlanner.Infrastructure.Persistence.Repositories;
 public sealed class RoadtripRepository(RoadtripDbContext dbContext) : IRoadtripRepository
 {
@@ -20,22 +22,37 @@ public sealed class RoadtripRepository(RoadtripDbContext dbContext) : IRoadtripR
         return new(countries);
     }
 
-    public async Task SaveAsync(Roadtrip roadtrip, long? expectedVersion, CancellationToken cancellationToken)
+    public async Task SaveAsync(
+    Roadtrip roadtrip,
+    long? expectedVersion,
+    CancellationToken cancellationToken)
     {
-        await using var transaction = await dbContext.Database.BeginTransactionAsync(cancellationToken);
-        // Claim the aggregate before touching children. The parent row lock lasts until commit.
-        var affectedRows = expectedVersion is null
-            ? await dbContext.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO roadtrips (user_id, version) VALUES ({roadtrip.UserId}, 1) ON CONFLICT (user_id) DO NOTHING", cancellationToken)
-            : await dbContext.Database.ExecuteSqlInterpolatedAsync($"UPDATE roadtrips SET version = version + 1 WHERE user_id = {roadtrip.UserId} AND version = {expectedVersion.Value}", cancellationToken);
-        if (affectedRows != 1) throw new RoadtripConcurrencyException();
+        await using var transaction = await dbContext.Database
+            .BeginTransactionAsync(cancellationToken);
 
-        // Delete first to avoid transient unique-position collisions on reorder.
-        await dbContext.RoadtripCountries.Where(x => x.UserId == roadtrip.UserId).ExecuteDeleteAsync(cancellationToken);
-        var roadtripCountries = roadtrip.Countries.Select((country, index) => new RoadtripCountry
-        {
-            UserId = roadtrip.UserId, CountryCode = country.Value, Position = index + 1
-        }).ToArray();
-        dbContext.RoadtripCountries.AddRange(roadtripCountries);
+        var affectedRows = await ClaimRoadtripAsync(
+            roadtrip,
+            expectedVersion,
+            cancellationToken);
+
+        if (affectedRows != 1)
+            throw new RoadtripConcurrencyException();
+
+        await dbContext.RoadtripCountries
+            .Where(x => x.UserId == roadtrip.UserId)
+            .ExecuteDeleteAsync(cancellationToken);
+
+        var countries = roadtrip.Countries
+            .Select((country, index) => new RoadtripCountry
+            {
+                UserId = roadtrip.UserId,
+                CountryCode = country.Value,
+                Position = index + 1
+            })
+            .ToArray();
+
+        dbContext.RoadtripCountries.AddRange(countries);
+
         try
         {
             await dbContext.SaveChangesAsync(cancellationToken);
@@ -43,9 +60,38 @@ public sealed class RoadtripRepository(RoadtripDbContext dbContext) : IRoadtripR
         }
         finally
         {
-            // ExecuteDelete bypasses tracking; detach only the roadtrip countries owned by this operation.
-            // This also permits repeated saves in the same scoped context.
-            foreach (var roadtripCountry in roadtripCountries) dbContext.Entry(roadtripCountry).State = EntityState.Detached;
+            foreach (var country in countries)
+            {
+                dbContext.Entry(country).State =
+                    EntityState.Detached;
+            }
         }
+    }
+
+    private async Task<int> ClaimRoadtripAsync(
+    Roadtrip roadtrip,
+    long? expectedVersion,
+    CancellationToken cancellationToken)
+    {
+        if (expectedVersion is null)
+        {
+            return await dbContext.Database
+                .ExecuteSqlInterpolatedAsync(
+                    $"""
+                INSERT INTO roadtrips (user_id, version)
+                VALUES ({roadtrip.UserId}, 1)
+                ON CONFLICT (user_id) DO NOTHING
+                """,
+                    cancellationToken);
+        }
+
+        return await dbContext.Roadtrips
+            .Where(x => x.UserId == roadtrip.UserId
+                     && x.Version == expectedVersion.Value)
+            .ExecuteUpdateAsync(
+                setters => setters.SetProperty(
+                    x => x.Version,
+                    x => x.Version + 1),
+                cancellationToken);
     }
 }

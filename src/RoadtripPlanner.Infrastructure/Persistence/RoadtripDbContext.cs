@@ -1,5 +1,3 @@
-using RoadtripPlanner.Infrastructure.Persistence.Entities;
-
 namespace RoadtripPlanner.Infrastructure.Persistence;
 public sealed class RoadtripDbContext(DbContextOptions<RoadtripDbContext> options) : DbContext(options)
 {
