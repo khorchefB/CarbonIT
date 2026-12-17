@@ -1,6 +1,6 @@
-namespace RoadtripPlanner.Api.Dto.Requests;
+namespace RoadtripPlanner.Api.Contracts.Requests;
 
-public sealed class ReplaceRoadtripRequestDto
+public sealed class ReplaceRoadtripRequest
 {
     [Required]
     [JsonPropertyName("countries")]

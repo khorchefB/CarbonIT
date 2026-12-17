@@ -2,7 +2,6 @@ global using System.ComponentModel.DataAnnotations;
 global using System.Text.Json.Serialization;
 global using Microsoft.AspNetCore.Mvc;
 global using RoadtripPlanner.Api.Contracts;
-global using RoadtripPlanner.Api.Dto.Responses;
 global using RoadtripPlanner.Api.Exception;
 global using RoadtripPlanner.Application.Abstractions.Queries;
 global using RoadtripPlanner.Application.Dto;

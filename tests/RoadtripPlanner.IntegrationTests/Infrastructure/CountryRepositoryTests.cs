@@ -36,7 +36,7 @@ public sealed class CountryRepositoryTests : IAsyncDisposable
         var hasPendingModelChanges = _dbContext.Database.HasPendingModelChanges();
 
         // Then
-        Assert.Contains("20261214000100_InitialCreate", appliedMigrations);
+        Assert.Contains("20261217134837_SeedData", appliedMigrations);
         Assert.Empty(pendingMigrations);
         Assert.False(hasPendingModelChanges);
     }

@@ -1,7 +1,7 @@
-namespace RoadtripPlanner.Api.Dto.Responses;
+namespace RoadtripPlanner.Api.Contracts.Responses;
 
-public sealed record CountryResponseDto(
-    CountryNameResponseDto Name,
+public sealed record CountryResponse(
+    CountryNameResponse Name,
     [property: JsonPropertyName("cca3")] string CountryCode,
     [property: JsonPropertyName("capital")] string[] Capitals,
     string Region,

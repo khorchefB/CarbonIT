@@ -1,6 +1,6 @@
-namespace RoadtripPlanner.Api.Dto.Requests;
+namespace RoadtripPlanner.Api.Contracts.Requests;
 
-public sealed class AddCountryToRoadtripRequestDto
+public sealed class AddCountryToRoadtripRequest
 {
     [Required]
     [JsonPropertyName("cca3")]
