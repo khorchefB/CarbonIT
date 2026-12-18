@@ -1,5 +1,3 @@
-using RoadtripPlanner.Api.Contracts.Responses;
-using RoadtripPlanner.Application.Countries.Queries;
 
 namespace RoadtripPlanner.Api.Controllers;
 [ApiController]

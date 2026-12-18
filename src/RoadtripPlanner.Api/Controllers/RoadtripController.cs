@@ -1,8 +1,3 @@
-using RoadtripPlanner.Api.Contracts.Requests;
-using RoadtripPlanner.Api.Contracts.Responses;
-using RoadtripPlanner.Application.Abstractions.Commands;
-using RoadtripPlanner.Application.Roadtrips.Commands;
-using RoadtripPlanner.Application.Roadtrips.Queries;
 
 namespace RoadtripPlanner.Api.Controllers;
 [ApiController]
