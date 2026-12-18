@@ -1,13 +1,13 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS restore
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS source
 WORKDIR /workspace
 COPY . .
-RUN dotnet restore RoadtripPlanner.slnx
 
-FROM restore AS tests
-CMD ["dotnet", "test", "RoadtripPlanner.slnx", "--no-restore", "--configuration", "Release", "--logger", "console;verbosity=normal"]
+FROM source AS tests
+RUN for project in tests/*/*.csproj; do dotnet restore "$project" || exit $?; done
+CMD ["sh", "-c", "for project in tests/*/*.csproj; do dotnet test \"$project\" --no-restore --configuration Release --logger \"console;verbosity=normal\" || exit $?; done"]
 
-FROM restore AS publish
-RUN dotnet publish src/RoadtripPlanner.Api/RoadtripPlanner.Api.csproj -c Release --no-restore -o /out /p:UseAppHost=false
+FROM source AS publish
+RUN dotnet publish src/RoadtripPlanner.Api/RoadtripPlanner.Api.csproj -c Release -o /out /p:UseAppHost=false
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS api
 WORKDIR /app

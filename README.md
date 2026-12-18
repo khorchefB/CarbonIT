@@ -17,6 +17,12 @@ Compose démarre PostgreSQL, exécute les tests sur une base isolée puis lance 
 - Arrêt : `docker compose down` (données conservées) ; `-v` efface les volumes.
 - Sans tests : `docker compose -f compose.deploy.yaml up --build` (ne pas lancer les deux configurations simultanément).
 
+### Débogage local dans Visual Studio
+
+Avec Docker Desktop démarré, sélectionner le profil de lancement de solution **Roadtrip Planner - Local API**, puis lancer le débogage (F5). Visual Studio démarre PostgreSQL via `compose.debug.yml` et l’API localement; EF Core applique ensuite les migrations et initialise le catalogue.
+
+Pour arrêter la base sans supprimer ses données : `docker compose -f compose.debug.yml down`. Pour supprimer aussi son volume de données : ajouter `-v` (destructif). Ne pas lancer simultanément une autre configuration Compose utilisant le port 5432.
+
 ## Endpoints
 
 Header `X-User-ID` obligatoire sur les routes Roadtrip (ex. `alice`).
@@ -50,7 +56,7 @@ Les tests sont exécutés automatiquement par `docker compose up --build`. Pour 
 docker compose run --rm --build tests
 ```
 
-Avec le SDK .NET 10 et Docker actif : `dotnet test RoadtripPlanner.slnx` ou Explorateur de tests Visual Studio 2026. Testcontainers fournit une base isolée hors Compose. `ROADTRIP_TEST_CONNECTION_STRING`, si définie, doit désigner uniquement une base de test.
+Avec le SDK .NET 10 et Docker actif : Explorateur de tests Visual Studio 2026 ou `dotnet test` en ciblant chaque projet `.csproj` de tests. Testcontainers fournit une base isolée hors Compose. `ROADTRIP_TEST_CONNECTION_STRING`, si définie, doit désigner uniquement une base de test.
 
 ### Collection Postman (facultative)
 
