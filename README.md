@@ -17,11 +17,25 @@ Compose démarre PostgreSQL, exécute les tests sur une base isolée puis lance 
 - Arrêt : `docker compose down` (données conservées) ; `-v` efface les volumes.
 - Sans tests : `docker compose -f compose.deploy.yaml up --build` (ne pas lancer les deux configurations simultanément).
 
-### Débogage local dans Visual Studio
+### Débogage local dans Visual Studio 2026
 
-Avec Docker Desktop démarré, sélectionner le profil de lancement de solution **Roadtrip Planner - Local API**, puis lancer le débogage (F5). Visual Studio démarre PostgreSQL via `compose.debug.yml` et l’API localement; EF Core applique ensuite les migrations et initialise le catalogue.
+1. Démarrer Docker Desktop et arrêter les autres configurations Compose utilisant les ports 5432 ou 8080.
+2. Dans Visual Studio, clic droit sur la solution > **Configurer les projets de démarrage**. Sélectionner le profil **Roadtrip Planner - Local API** et vérifier les actions :
+   - `RoadtripPlanner.Database` : démarrer sans débogage, en première position.
+   - `RoadtripPlanner.Api` : démarrer avec débogage.
+3. Appuyer sur F5. PostgreSQL tourne dans Docker et l'API s'exécute localement sur `http://localhost:8080`.
 
-Pour arrêter la base sans supprimer ses données : `docker compose -f compose.debug.yml down`. Pour supprimer aussi son volume de données : ajouter `-v` (destructif). Ne pas lancer simultanément une autre configuration Compose utilisant le port 5432.
+Si le démarrage automatique échoue, lancer PostgreSQL manuellement depuis la racine de la solution :
+
+```bash
+docker compose down
+docker compose -f compose.deploy.yaml down
+docker compose -f compose.debug.yml up -d --wait
+```
+
+Une fois PostgreSQL disponible (`healthy`), sélectionner uniquement `RoadtripPlanner.Api` comme projet de démarrage et appuyer sur F5. En cas d'erreur, consulter la fenêtre **Sortie > Container Tools** de Visual Studio.
+
+Arrêter la base de debug : `docker compose -f compose.debug.yml down` (données conservées).
 
 ## Endpoints
 
