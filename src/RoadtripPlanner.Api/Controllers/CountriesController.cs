@@ -3,7 +3,7 @@ using RoadtripPlanner.Application.Countries.Queries;
 
 namespace RoadtripPlanner.Api.Controllers;
 [ApiController]
-[Route("api/countries")]
+[Route(ApiRoutes.Countries)]
 public sealed class CountriesController(
     IQueryHandler<GetCountriesQuery, PaginatedResultDto<CountryDto>> handler)
     : ControllerBase

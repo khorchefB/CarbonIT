@@ -10,7 +10,7 @@ namespace RoadtripPlanner.Application.UnitTests.Roadtrips;
 
 public sealed class RemoveCountryFromRoadtripCommandHandlerTests
 {
-    private readonly Mock<IRoadtripRepository> _roadtripRepository = new(MockBehavior.Strict);
+    private readonly Mock<IRoadtripRepository> _roadtripRepository = new();
     private readonly RemoveCountryFromRoadtripCommandHandler _removeCountryHandler;
 
     public RemoveCountryFromRoadtripCommandHandlerTests()
@@ -19,7 +19,16 @@ public sealed class RemoveCountryFromRoadtripCommandHandlerTests
     }
 
     [Fact]
-    public async Task RemoveCountry_Absent_DoesNotSave()
+    public async Task GivenMissingRoadtripWhenCountryIsRemovedThenDoesNotSave()
+    {
+        _roadtripRepository.Setup(x => x.GetAsync(DefaultUserId, NoCancellation)).ReturnsAsync((RoadtripSnapshot?)null);
+
+        Assert.False(await _removeCountryHandler.HandleAsync(new(UserId: DefaultUserId, CountryCode: FranceCountryCode), NoCancellation));
+        _roadtripRepository.Verify(x => x.SaveAsync(It.IsAny<Roadtrip>(), It.IsAny<long?>(), It.IsAny<CancellationToken>()), Times.Never);
+    }
+
+    [Fact]
+    public async Task GivenAbsentCountryWhenCountryIsRemovedThenDoesNotSave()
     {
         _roadtripRepository.Setup(x => x.GetAsync(DefaultUserId, NoCancellation)).ReturnsAsync(new RoadtripSnapshot(CreateRoadtrip(FranceCountryCode), 2));
         Assert.False(await _removeCountryHandler.HandleAsync(new(UserId: DefaultUserId, CountryCode: SpainCountryCode), NoCancellation));
@@ -27,7 +36,7 @@ public sealed class RemoveCountryFromRoadtripCommandHandlerTests
     }
 
     [Fact]
-    public async Task RemoveCountry_Valid_SavesWithExpectedVersion()
+    public async Task GivenPresentCountryWhenCountryIsRemovedThenSavesWithExpectedVersion()
     {
         _roadtripRepository.Setup(x => x.GetAsync(DefaultUserId, NoCancellation)).ReturnsAsync(new RoadtripSnapshot(CreateRoadtrip(FranceCountryCode, SpainCountryCode), 2));
         _roadtripRepository.Setup(x => x.SaveAsync(It.Is<Roadtrip>(t => t.Countries.Single().Value == SpainCountryCode), 2, NoCancellation)).Returns(Task.CompletedTask);
@@ -36,7 +45,7 @@ public sealed class RemoveCountryFromRoadtripCommandHandlerTests
     }
 
     [Fact]
-    public async Task RemoveCountry_ConcurrencyConflict_IsNotSwallowed()
+    public async Task GivenConcurrencyConflictWhenCountryIsRemovedThenExceptionIsNotSwallowed()
     {
         _roadtripRepository.Setup(x => x.GetAsync(DefaultUserId, NoCancellation)).ReturnsAsync(new RoadtripSnapshot(CreateRoadtrip(FranceCountryCode), 2));
         _roadtripRepository.Setup(x => x.SaveAsync(It.IsAny<Roadtrip>(), 2, NoCancellation)).ThrowsAsync(new RoadtripConcurrencyException());

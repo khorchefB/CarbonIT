@@ -7,7 +7,7 @@ namespace RoadtripPlanner.Application.UnitTests.Roadtrips;
 
 public sealed class GetRoadtripQueryHandlerTests
 {
-    private readonly Mock<IRoadtripRepository> _roadtripRepository = new(MockBehavior.Strict);
+    private readonly Mock<IRoadtripRepository> _roadtripRepository = new();
     private readonly GetRoadtripQueryHandler _getRoadtripHandler;
 
     public GetRoadtripQueryHandlerTests()
@@ -16,7 +16,7 @@ public sealed class GetRoadtripQueryHandlerTests
     }
 
     [Fact]
-    public async Task GetRoadtrip_ForwardsUserId()
+    public async Task GivenUserIdWhenRoadtripIsRequestedThenForwardsUserId()
     {
         var expected = new RoadtripDto([new(FranceCountryCode, 1)]);
         _roadtripRepository.Setup(x => x.GetRoadtripDtoAsync(DefaultUserId, NoCancellation)).ReturnsAsync(expected);

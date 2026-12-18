@@ -14,7 +14,7 @@ app.UseExceptionHandler();
 app.UseMiddleware<RoadtripCacheControlMiddleware>();
 app.MapOpenApi();
 app.MapControllers();
-app.MapGet("/health", () => Results.Ok(new { status = "up" }));
+app.MapGet(ApiRoutes.Health, () => Results.Ok(new { status = "up" }));
 
 // In this take-home, a single process performs migrations and seeds before serving requests.
 await using (var scope = app.Services.CreateAsyncScope())

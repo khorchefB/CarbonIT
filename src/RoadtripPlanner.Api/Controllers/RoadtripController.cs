@@ -6,7 +6,7 @@ using RoadtripPlanner.Application.Roadtrips.Queries;
 
 namespace RoadtripPlanner.Api.Controllers;
 [ApiController]
-[Route("api/roadtrip")]
+[Route(ApiRoutes.Roadtrip)]
 public sealed class RoadtripController(
     ICurrentUser currentUser,
     IQueryHandler<GetRoadtripQuery, RoadtripDto> getRoadtripHandler,
@@ -26,13 +26,13 @@ public sealed class RoadtripController(
         CancellationToken cancellationToken)
         => Ok(ResponseMapper.ToResponse(await replaceRoadtripHandler.HandleAsync(new(currentUser.UserId, request.CountryCodes), cancellationToken)));
 
-    [HttpPost("countries")]
+    [HttpPost(ApiRoutes.RoadtripCountries)]
     public async Task<ActionResult<RoadtripResponse>> AddCountryAsync(
         [FromBody] AddCountryToRoadtripRequest request,
         CancellationToken cancellationToken)
         => Ok(ResponseMapper.ToResponse(await addCountryHandler.HandleAsync(new(currentUser.UserId, request.CountryCode), cancellationToken)));
 
-    [HttpDelete("countries/{countryCode}")]
+    [HttpDelete(ApiRoutes.RoadtripCountry)]
     public async Task<IActionResult> RemoveCountryAsync(
         [FromRoute] string countryCode,
         CancellationToken cancellationToken)

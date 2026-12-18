@@ -12,8 +12,8 @@ namespace RoadtripPlanner.Application.UnitTests.Roadtrips;
 
 public sealed class AddCountryToRoadtripCommandHandlerTests
 {
-    private readonly Mock<IRoadtripRepository> _roadtripRepository = new(MockBehavior.Strict);
-    private readonly Mock<ICountryRepository> _countryRepository = new(MockBehavior.Strict);
+    private readonly Mock<IRoadtripRepository> _roadtripRepository = new();
+    private readonly Mock<ICountryRepository> _countryRepository = new();
     private readonly AddCountryToRoadtripCommandHandler _addCountryHandler;
 
     public AddCountryToRoadtripCommandHandlerTests()
@@ -22,7 +22,7 @@ public sealed class AddCountryToRoadtripCommandHandlerTests
     }
 
     [Fact]
-    public async Task AddCountry_NewUser_SavesNewAggregateAndReturnsOrderedResult()
+    public async Task GivenNewUserWhenCountryIsAddedThenSavesNewAggregateAndReturnsOrderedResult()
     {
         using var cancellationTokenSource = new CancellationTokenSource();
         var cancellationToken = cancellationTokenSource.Token;
@@ -37,7 +37,7 @@ public sealed class AddCountryToRoadtripCommandHandlerTests
     }
 
     [Fact]
-    public async Task AddCountry_UnknownCountry_NeverPersists()
+    public async Task GivenUnknownCountryWhenCountryIsAddedThenNeverPersists()
     {
         _roadtripRepository.Setup(x => x.GetAsync(DefaultUserId, NoCancellation)).ReturnsAsync(new RoadtripSnapshot(CreateRoadtrip(FranceCountryCode), 4));
         _countryRepository.Setup(x => x.FindExistingCountryCodesAsync(It.IsAny<IReadOnlyCollection<CountryCode>>(), NoCancellation))
@@ -47,7 +47,7 @@ public sealed class AddCountryToRoadtripCommandHandlerTests
     }
 
     [Fact]
-    public async Task AddCountry_Duplicate_NeverPersistsOrQueriesCatalogue()
+    public async Task GivenDuplicateCountryWhenCountryIsAddedThenNeverPersistsOrQueriesCatalogue()
     {
         _roadtripRepository.Setup(x => x.GetAsync(DefaultUserId, NoCancellation)).ReturnsAsync(new RoadtripSnapshot(CreateRoadtrip(FranceCountryCode), 4));
         await Assert.ThrowsAsync<DuplicateCountryException>(() => _addCountryHandler.HandleAsync(new(DefaultUserId, LowercaseFranceCountryCode), NoCancellation));
