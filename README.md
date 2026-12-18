@@ -4,9 +4,7 @@ API REST de planification de voyages — exercice Carbon IT. .NET 10 LTS, EF Cor
 
 ## Lancement et configuration
 
-Prérequis :
-- Se mettre à la racine de la solution,
-- Docker avec Compose v2, ports 8080 et 5432 libres, accès aux registres publics et à NuGet. Aucun compte ni clé externe.
+Prérequis : Docker avec Compose v2, ports 8080 et 5432 libres, accès aux registres publics et à NuGet. Aucun compte ni clé externe.
 
 ```bash
 docker compose up --build
@@ -27,6 +25,16 @@ Compose démarre PostgreSQL, exécute les tests sur une base isolée puis lance 
    - `RoadtripPlanner.Api` : démarrer avec débogage.
 3. Appuyer sur F5. PostgreSQL tourne dans Docker et l'API s'exécute localement sur `http://localhost:8080`.
 
+Si le démarrage automatique échoue, lancer PostgreSQL manuellement depuis la racine de la solution :
+
+```bash
+docker compose down
+docker compose -f compose.deploy.yaml down
+docker compose -f compose.debug.yml up -d --wait
+```
+
+Une fois PostgreSQL disponible (`healthy`), sélectionner uniquement `RoadtripPlanner.Api` comme projet de démarrage et appuyer sur F5. En cas d'erreur, consulter la fenêtre **Sortie > Container Tools** de Visual Studio.
+
 Arrêter la base de debug : `docker compose -f compose.debug.yml down` (données conservées).
 
 ## Endpoints
@@ -44,6 +52,34 @@ Header `X-User-ID` obligatoire sur les routes Roadtrip (ex. `alice`).
 
 Pagination : `items`, `page`, `pageSize`, `totalCount`, `totalPages`. Exemple Roadtrip : `{"countries":[{"cca3":"FRA","order":1}]}`. Voir `RoadtripPlanner.http` pour les requêtes.
 
+### Codes de retour et erreurs
+
+| HTTP | Code applicatif | Cas de figure |
+|---|---|---|
+| 200 OK | — | Consultation, ajout ou remplacement réussi ; itinéraire absent retourné vide. |
+| 204 No Content | — | Suppression réussie, même si le pays est absent (idempotence). |
+| 400 Bad Request | `INVALID_USER_HEADER` | Header `X-User-ID` absent, vide, multiple ou invalide. |
+| 400 Bad Request | `INVALID_PAGINATION` | Page inférieure à 1 ou taille hors de l'intervalle 1–100. |
+| 400 Bad Request | `INVALID_COUNTRY_CODE` | Code pays mal formé (ex. `F1A` au lieu de trois lettres ASCII). |
+| 400 Bad Request | — | JSON invalide, champ obligatoire absent ou paramètre non numérique (validation ASP.NET Core). |
+| 409 Conflict | `DUPLICATE_COUNTRY` | Ajout d'un pays déjà présent ou remplacement contenant des doublons. |
+| 422 Unprocessable Entity | `UNKNOWN_COUNTRIES` | Ajout ou remplacement avec un code valide mais absent du catalogue (ex. `ZZZ`). |
+| 500 Internal Server Error | `INTERNAL_ERROR` | Erreur inattendue, journalisée côté serveur sans exposer de détails techniques. |
+
+Les erreurs traitées par `ApiExceptionHandler` utilisent `ProblemDetails` (`application/problem+json`). Exemple pour un doublon :
+
+```json
+{
+  "title": "Duplicate country",
+  "status": 409,
+  "detail": "Country 'FRA' already exists in the roadtrip.",
+  "code": "DUPLICATE_COUNTRY",
+  "traceId": "identifiant-de-trace"
+}
+```
+
+Les erreurs de validation automatique ASP.NET Core utilisent `ValidationProblemDetails` avec un dictionnaire `errors`, sans code applicatif personnalisé garanti. Le `traceId` facilite le diagnostic. Les erreurs 409 et 422 ne modifient pas l'itinéraire existant.
+
 ## Tests
 
 ### Tests automatisés (.NET)
@@ -54,7 +90,7 @@ Pagination : `items`, `page`, `pageSize`, `totalCount`, `totalPages`. Exemple Ro
 |---|---:|---|
 | `Domain.UnitTests` | 25 | Invariants et comportements métier (xUnit) |
 | `Application.UnitTests` | 17 | Commands et Queries (xUnit, Moq) |
-| `IntegrationTests` | 40 | persistance, isolation, contraintes SQL et rollback (xUnit, WebApplicationFactory, PostgreSQL) |
+| `IntegrationTests` | 40 | API HTTP, persistance, isolation, contraintes SQL et rollback (xUnit, WebApplicationFactory, PostgreSQL) |
 
 Les tests sont exécutés automatiquement par `docker compose up --build`. Pour les lancer seuls :
 
@@ -77,18 +113,20 @@ Le parcours utilise un itinéraire de test dédié. Exécuter uniquement sur une
 ## Choix et compromis
 
 - **Architecture :** Clean Architecture, DDD léger (`Roadtrip`, `CountryCode`), CQRS sans MediatR. Mappings manuels et repository centré sur l'agrégat, réutilisé en lecture et en écriture pour limiter la complexité.
-- **Persistance :** contraintes PostgreSQL et transaction EF Core pour préserver l'intégrité de l'itinéraire. Pas de versionnement optimiste : des écritures simultanées peuvent entrer en conflit ou écraser une modification. Seed sur catalogue vide, avec JSON fiable et une seule instance d'initialisation.
-- **HTTP :** 200 retourne la représentation ; 204 confirme la suppression, même si le pays est absent ; 400 pour entrée invalide, 422 pour pays inconnu, 409 pour doublon, 500 pour erreur inattendue sans détail technique. Itinéraire absent retourné vide, doublons interdits, ordre à partir de 1.
+- **Persistance :** contraintes PostgreSQL et transaction EF Core pour préserver l'intégrité de l'itinéraire. Seed sur catalogue vide, avec JSON fiable et une seule instance d'initialisation.
+- **HTTP :** contrats explicites, erreurs `ProblemDetails` et suppression idempotente. Doublons interdits, ordre des pays à partir de 1.
+- **Isolation :** filtrage par `X-User-ID` et `Cache-Control: no-store`. L'identité déclarée imposée par le sujet ne constitue pas une authentification réelle.
 
+## Pistes d'évolution
 
-### Ce que je ferais avec plus de temps
-
-- Authentification OIDC/JWT, autorisation, HTTPS et gestion des secrets.
-- Étudier le mapping EF direct du domaine et les mises à jour différentielles ; concurrence optimiste avec ETag/If-Match si nécessaire.
-- Fiabiliser le seed concurrent/partiel (`UseSeeding`/`UseAsyncSeeding`), déporter les migrations dans le pipeline et harmoniser la configuration Docker/NuGet.
-- Compléter OpenAPI, ajouter une interface interactive, readiness PostgreSQL, logs structurés et métriques.
-- CI avec tests automatisés et audit NuGet ; mutualiser les fixtures, tester les erreurs 500 et la charge.
+- **Sécurité :** authentification JWT, autorisation fondée sur l'identité authentifiée.
+- **Persistance :** optimiser les accès à la base de données en enregistrant uniquement les pays ajoutés, supprimés ou dont la position a changé.
+- **API et observabilité :ajouter des logs structurés, des métriques et un healthcheck vérifiant la disponibilité de PostgreSQL.
+- **CI/CD : automatiser la compilation, les tests, l'analyse des vulnérabilités et le déploiement.
+- **Documentation : enrichir les contrats OpenAPI et proposer une interface interactive Swagger UI.
+ 
+Ces évolutions répondraient à des besoins de production ; elles ne sont pas indispensables au périmètre actuel.
 
 ## Usage de l'IA
 
-ChatGPT : analyse du sujet, comparaison des architectures, génération et refactoring du code, des tests, de Docker et du README. Les choix ont été revus au fil des échanges (suppression du versionnement et des abstractions inutiles, simplification du seed, des repositories et de Postman). Contrôles statiques des contrats, du catalogue et des références.
+ChatGPT : analyse du sujet, comparaison des architectures, génération et refactoring du code, des tests, de Docker et du README. Les choix ont été revus au fil des échanges (suppression du versionnement et des abstractions inutiles, simplification du seed, des repositories et de Postman). Contrôles statiques des contrats, du catalogue et des références. Compilation et tests de cette dernière révision à confirmer sur le poste de développement.
