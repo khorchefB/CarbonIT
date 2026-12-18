@@ -1,0 +1,329 @@
+{
+  "info": {
+    "_postman_id": "9ba0c339-4a8e-46b8-8fa5-7902b9f56faf",
+    "name": "Roadtrip Planner - Smoke Tests",
+    "description": "Cinq endpoints publics, cinq requetes. Executer dans l ordre. Utiliser uniquement une API locale ou de test. Le PUT reinitialise l itineraire du compte de test reserve ; le parcours laisse FRA en base. Ne jamais utiliser un identifiant utilisateur reel. Les cas metier restent dans xUnit.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "smokeUserId",
+      "value": "postman-smoke-roadtrip",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Countries",
+      "item": [
+        {
+          "name": "GivenAvailableApiWhenCountriesRequestedThenReturnsCatalogue",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ThenReturnsHttp200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"ThenReturnsCatalogueContract\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^application\\/json\\b/i);",
+                  "    const result = pm.response.json();",
+                  "    pm.expect(result).to.include.all.keys(\"items\", \"page\", \"pageSize\", \"totalCount\", \"totalPages\");",
+                  "    pm.expect(result.items).to.be.an(\"array\").that.is.not.empty;",
+                  "    pm.expect(result.items[0]).to.include.all.keys(\"name\", \"cca3\", \"capital\", \"region\", \"population\", \"flag\");",
+                  "    pm.expect(result.items[0].name.common).to.be.a(\"string\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/countries?page=1&pageSize=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "countries"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Verifie le statut HTTP et le contrat du catalogue, sans tester les limites de pagination."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Roadtrips",
+      "item": [
+        {
+          "name": "GivenTestUserWhenRoadtripReplacedThenReturnsOk",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ThenReturnsHttp200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"ThenReturnsRoadtripContract\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^application\\/json\\b/i);",
+                  "    const result = pm.response.json();",
+                  "    pm.expect(result.countries).to.be.an(\"array\");",
+                  "    pm.expect(result.countries).to.not.be.empty;",
+                  "    result.countries.forEach(country => {",
+                  "        pm.expect(country.cca3).to.be.a(\"string\");",
+                  "        pm.expect(country.order).to.be.a(\"number\");",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-User-ID",
+                "value": "{{smokeUserId}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/roadtrip",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "roadtrip"
+              ]
+            },
+            "description": "Initialise ou reinitialise uniquement l itineraire de l utilisateur de smoke test.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"countries\": [\n    \"FRA\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GivenTestRoadtripWhenCountryAddedThenReturnsOk",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ThenReturnsHttp200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"ThenReturnsRoadtripContract\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^application\\/json\\b/i);",
+                  "    const result = pm.response.json();",
+                  "    pm.expect(result.countries).to.be.an(\"array\");",
+                  "    pm.expect(result.countries).to.not.be.empty;",
+                  "    result.countries.forEach(country => {",
+                  "        pm.expect(country.cca3).to.be.a(\"string\");",
+                  "        pm.expect(country.order).to.be.a(\"number\");",
+                  "    });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-User-ID",
+                "value": "{{smokeUserId}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/roadtrip/countries",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "roadtrip",
+                "countries"
+              ]
+            },
+            "description": "A executer apres PUT.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cca3\": \"ESP\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GivenTestRoadtripWhenCountryRemovedThenReturnsNoContent",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ThenReturnsHttp204\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});",
+                  "",
+                  "pm.test(\"ThenResponseHasNoBody\", function () {",
+                  "    pm.expect(pm.response.text()).to.equal(\"\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-User-ID",
+                "value": "{{smokeUserId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/roadtrip/countries/ESP",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "roadtrip",
+                "countries",
+                "ESP"
+              ]
+            },
+            "description": "A executer apres POST."
+          },
+          "response": []
+        },
+        {
+          "name": "GivenUpdatedRoadtripWhenRequestedThenReturnsOk",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"ThenReturnsHttp200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"ThenReturnsPersistedRoadtrip\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/^application\\/json\\b/i);",
+                  "    const result = pm.response.json();",
+                  "    pm.expect(result.countries).to.be.an(\"array\");",
+                  "    result.countries.forEach(country => {",
+                  "        pm.expect(country.cca3).to.be.a(\"string\");",
+                  "        pm.expect(country.order).to.be.a(\"number\");",
+                  "    });",
+                  "    pm.expect(result.countries.map(country => country.cca3)).to.deep.equal([\"FRA\"]);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "X-User-ID",
+                "value": "{{smokeUserId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/roadtrip",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "roadtrip"
+              ]
+            },
+            "description": "Verifie simplement la relecture apres les appels precedents."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

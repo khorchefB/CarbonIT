@@ -34,11 +34,33 @@ Pagination : `items`, `page`, `pageSize`, `totalCount`, `totalPages`. Exemple Ro
 
 ## Tests
 
+### Tests automatisés (.NET)
+
+82 cas de test déclarés :
+
+| Projet | Cas | Périmètre |
+|---|---:|---|
+| `Domain.UnitTests` | 25 | Invariants et comportements métier (xUnit) |
+| `Application.UnitTests` | 17 | Commands et Queries (xUnit, Moq) |
+| `IntegrationTests` | 40 | API HTTP, persistance, isolation, contraintes SQL et rollback (xUnit, WebApplicationFactory, PostgreSQL) |
+
+Les tests sont exécutés automatiquement par `docker compose up --build`. Pour les lancer seuls :
+
 ```bash
 docker compose run --rm --build tests
 ```
 
-Avec le SDK .NET 10 et Docker actif : `dotnet test RoadtripPlanner.slnx` ou Explorateur de tests Visual Studio 2026. xUnit et Moq pour les tests unitaires ; WebApplicationFactory et PostgreSQL réel pour l'intégration. Testcontainers fournit une base isolée hors Compose. `ROADTRIP_TEST_CONNECTION_STRING` doit désigner uniquement une base de test. Collection Postman facultative : `RoadtripPlanner_Postman/`.
+Avec le SDK .NET 10 et Docker actif : `dotnet test RoadtripPlanner.slnx` ou Explorateur de tests Visual Studio 2026. Testcontainers fournit une base isolée hors Compose. `ROADTRIP_TEST_CONNECTION_STRING`, si définie, doit désigner uniquement une base de test.
+
+### Collection Postman (facultative)
+
+Le dossier [`RoadtripPlanner_Postman/`](RoadtripPlanner_Postman/) contient une collection de smoke tests couvrant les 5 endpoints métier (GET pays, GET/PUT itinéraire, POST/DELETE pays), avec 10 blocs de test vérifiant les statuts HTTP et les contrats de réponse. Les règles métier restent couvertes par xUnit.
+
+1. Démarrer l'API sur `http://localhost:8080`.
+2. Importer `RoadtripPlanner.Smoke.postman_collection.json` et `Local.Smoke.postman_environment.json` dans Postman.
+3. Sélectionner l'environnement **Roadtrip Planner - Smoke Local** et lancer la collection complète dans l'ordre avec **Run collection**.
+
+Le parcours utilise un itinéraire de test dédié. Exécuter uniquement sur une base locale ou de test. Voir le [guide Postman](RoadtripPlanner_Postman/README.md) pour l'exécution facultative avec Newman.
 
 ## Choix et compromis
 
