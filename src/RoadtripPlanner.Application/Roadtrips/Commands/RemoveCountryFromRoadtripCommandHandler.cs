@@ -5,9 +5,9 @@ public sealed class RemoveCountryFromRoadtripCommandHandler(IRoadtripRepository 
     public async Task<bool> HandleAsync(RemoveCountryFromRoadtripCommand command, CancellationToken cancellationToken)
     {
         var countryCode = new CountryCode(command.CountryCode);
-        var snapshot = await roadtripRepository.GetAsync(command.UserId, cancellationToken);
-        if (snapshot is null || !snapshot.Roadtrip.RemoveCountry(countryCode)) return false;
-        await roadtripRepository.SaveAsync(snapshot.Roadtrip, cancellationToken);
+        var roadtrip = await roadtripRepository.GetAsync(command.UserId, cancellationToken);
+        if (roadtrip is null || !roadtrip.RemoveCountry(countryCode)) return false;
+        await roadtripRepository.SaveAsync(roadtrip, cancellationToken);
         return true;
     }
 }

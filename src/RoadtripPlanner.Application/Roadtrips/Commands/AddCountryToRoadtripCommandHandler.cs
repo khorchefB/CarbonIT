@@ -7,8 +7,8 @@ public sealed class AddCountryToRoadtripCommandHandler(IRoadtripRepository roadt
     public async Task<RoadtripDto> HandleAsync(AddCountryToRoadtripCommand command, CancellationToken cancellationToken)
     {
         var countryCode = new CountryCode(command.CountryCode);
-        var snapshot = await roadtripRepository.GetAsync(command.UserId, cancellationToken);
-        var roadtrip = snapshot?.Roadtrip ?? new Roadtrip(command.UserId);
+        var roadtrip = await roadtripRepository.GetAsync(command.UserId, cancellationToken)
+            ?? new Roadtrip(command.UserId);
         // Validate domain on a detached aggregate, then check catalogue before persistence.
         roadtrip.AddCountry(countryCode);
         await CountryValidation.EnsureCountriesExistAsync(countryRepository, [countryCode], cancellationToken);

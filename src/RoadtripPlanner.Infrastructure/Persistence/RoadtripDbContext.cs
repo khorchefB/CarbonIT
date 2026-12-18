@@ -24,10 +24,9 @@ public sealed class RoadtripDbContext(DbContextOptions<RoadtripDbContext> option
         });
         model.Entity<Roadtrip>(b =>
         {
-            b.ToTable("roadtrips", t => t.HasCheckConstraint("ck_roadtrips_version", "version > 0"));
+            b.ToTable("roadtrips");
             b.HasKey(x => x.UserId);
             b.Property(x => x.UserId).HasColumnName("user_id");
-            b.Property(x => x.Version).HasColumnName("version");
             b.HasMany(x => x.Countries).WithOne().HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
         });
         model.Entity<RoadtripCountry>(b =>

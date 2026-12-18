@@ -15,7 +15,6 @@ public sealed class ApiExceptionHandler(IProblemDetailsService problems, ILogger
             InvalidPaginationException => (400, "INVALID_PAGINATION", "Invalid pagination"),
             UnknownCountriesException => (422, "UNKNOWN_COUNTRIES", "Unknown countries"),
             DuplicateCountryException => (409, "DUPLICATE_COUNTRY", "Duplicate country"),
-            RoadtripConcurrencyException => (409, "ROADTRIP_CONFLICT", "Roadtrip concurrency conflict"),
             _ => (500, "INTERNAL_ERROR", "An unexpected error occurred")
         };
         if (status == 500) logger.LogError(exception, "Unexpected API error");

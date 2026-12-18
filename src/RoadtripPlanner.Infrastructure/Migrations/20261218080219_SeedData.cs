@@ -32,13 +32,11 @@ namespace RoadtripPlanner.Infrastructure.Migrations
                 name: "roadtrips",
                 columns: table => new
                 {
-                    user_id = table.Column<string>(type: "text", nullable: false),
-                    version = table.Column<long>(type: "bigint", nullable: false)
+                    user_id = table.Column<string>(type: "text", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_roadtrips", x => x.user_id);
-                    table.CheckConstraint("ck_roadtrips_version", "version > 0");
                 });
 
             migrationBuilder.CreateTable(

@@ -11,7 +11,7 @@ using RoadtripPlanner.Infrastructure.Persistence;
 namespace RoadtripPlanner.Infrastructure.Migrations
 {
     [DbContext(typeof(RoadtripDbContext))]
-    [Migration("20261217134837_SeedData")]
+    [Migration("20261218080219_SeedData")]
     partial class SeedData
     {
         /// <inheritdoc />
@@ -71,16 +71,9 @@ namespace RoadtripPlanner.Infrastructure.Migrations
                         .HasColumnType("text")
                         .HasColumnName("user_id");
 
-                    b.Property<long>("Version")
-                        .HasColumnType("bigint")
-                        .HasColumnName("version");
-
                     b.HasKey("UserId");
 
-                    b.ToTable("roadtrips", null, t =>
-                        {
-                            t.HasCheckConstraint("ck_roadtrips_version", "version > 0");
-                        });
+                    b.ToTable("roadtrips", (string)null);
                 });
 
             modelBuilder.Entity("RoadtripPlanner.Infrastructure.Persistence.Entities.RoadtripCountry", b =>

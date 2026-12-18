@@ -2,6 +2,11 @@ namespace RoadtripPlanner.Application.Roadtrips.Queries;
 public sealed class GetRoadtripQueryHandler(IRoadtripRepository roadtripRepository)
     : IQueryHandler<GetRoadtripQuery, RoadtripDto>
 {
-    public Task<RoadtripDto> HandleAsync(GetRoadtripQuery query, CancellationToken cancellationToken)
-        => roadtripRepository.GetRoadtripDtoAsync(query.UserId, cancellationToken);
+    public async Task<RoadtripDto> HandleAsync(GetRoadtripQuery query, CancellationToken cancellationToken)
+    {
+        var roadtrip = await roadtripRepository.GetAsync(query.UserId, cancellationToken)
+            ?? new Roadtrip(query.UserId);
+
+        return RoadtripMapper.ToDto(roadtrip);
+    }
 }
