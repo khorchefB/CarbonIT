@@ -1,6 +1,5 @@
 using Moq;
 using RoadtripPlanner.Application.Abstractions.Interfaces;
-using RoadtripPlanner.Application.Abstractions;
 using RoadtripPlanner.Application.Exception;
 using RoadtripPlanner.Application.Roadtrips.Commands;
 using RoadtripPlanner.Domain.Countries;
@@ -26,7 +25,7 @@ public sealed class AddCountryToRoadtripCommandHandlerTests
     {
         using var cancellationTokenSource = new CancellationTokenSource();
         var cancellationToken = cancellationTokenSource.Token;
-        _roadtripRepository.Setup(x => x.GetAsync(DefaultUserId, cancellationToken)).ReturnsAsync((RoadtripSnapshot?)null);
+        _roadtripRepository.Setup(x => x.GetAsync(DefaultUserId, cancellationToken)).ReturnsAsync((Roadtrip?)null);
         _countryRepository.Setup(x => x.FindExistingCountryCodesAsync(It.Is<IReadOnlyCollection<CountryCode>>(c => c.Single().Value == FranceCountryCode), cancellationToken))
             .ReturnsAsync(new[] { new CountryCode(FranceCountryCode) });
         _roadtripRepository.Setup(x => x.SaveAsync(It.Is<Roadtrip>(t => t.UserId == DefaultUserId && t.Countries.Single().Value == FranceCountryCode), cancellationToken)).Returns(Task.CompletedTask);
@@ -39,7 +38,7 @@ public sealed class AddCountryToRoadtripCommandHandlerTests
     [Fact]
     public async Task GivenUnknownCountryWhenCountryIsAddedThenNeverPersists()
     {
-        _roadtripRepository.Setup(x => x.GetAsync(DefaultUserId, NoCancellation)).ReturnsAsync(new RoadtripSnapshot(CreateRoadtrip(FranceCountryCode), 4));
+        _roadtripRepository.Setup(x => x.GetAsync(DefaultUserId, NoCancellation)).ReturnsAsync(CreateRoadtrip(FranceCountryCode));
         _countryRepository.Setup(x => x.FindExistingCountryCodesAsync(It.IsAny<IReadOnlyCollection<CountryCode>>(), NoCancellation))
             .ReturnsAsync(Array.Empty<CountryCode>());
         await Assert.ThrowsAsync<UnknownCountriesException>(() => _addCountryHandler.HandleAsync(new(DefaultUserId, UnknownCountryCode), NoCancellation));
@@ -49,7 +48,7 @@ public sealed class AddCountryToRoadtripCommandHandlerTests
     [Fact]
     public async Task GivenDuplicateCountryWhenCountryIsAddedThenNeverPersistsOrQueriesCatalogue()
     {
-        _roadtripRepository.Setup(x => x.GetAsync(DefaultUserId, NoCancellation)).ReturnsAsync(new RoadtripSnapshot(CreateRoadtrip(FranceCountryCode), 4));
+        _roadtripRepository.Setup(x => x.GetAsync(DefaultUserId, NoCancellation)).ReturnsAsync(CreateRoadtrip(FranceCountryCode));
         await Assert.ThrowsAsync<DuplicateCountryException>(() => _addCountryHandler.HandleAsync(new(DefaultUserId, LowercaseFranceCountryCode), NoCancellation));
         _countryRepository.VerifyNoOtherCalls();
         _roadtripRepository.Verify(x => x.SaveAsync(It.IsAny<Roadtrip>(), It.IsAny<CancellationToken>()), Times.Never);

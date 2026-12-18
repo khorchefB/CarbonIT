@@ -18,7 +18,6 @@ public sealed class DatabaseConstraintTests(PostgresFixture fixture)
     [InlineData("missing-user", PostgresErrorCodes.ForeignKeyViolation)]
     [InlineData("zero-position", PostgresErrorCodes.CheckViolation)]
     [InlineData("negative-position", PostgresErrorCodes.CheckViolation)]
-    [InlineData("zero-version", PostgresErrorCodes.CheckViolation)]
     public async Task GivenDatabaseConstraintsWhenInvalidRoadtripDataWrittenThenRejectsItAsync(string scenario, string expectedSqlState)
     {
         // Given
@@ -36,7 +35,7 @@ public sealed class DatabaseConstraintTests(PostgresFixture fixture)
     }
     private static async Task CreateExistingRoadtripAsync(RoadtripDbContext dbContext, string user)
     {
-        await dbContext.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO roadtrips (user_id, version) VALUES ({user}, 1)");
+        await dbContext.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO roadtrips (user_id) VALUES ({user})");
         await dbContext.Database.ExecuteSqlInterpolatedAsync($"INSERT INTO roadtrip_countries (user_id, cca3, position) VALUES ({user}, {FranceCountryCode}, 1)");
     }
 
@@ -44,14 +43,13 @@ public sealed class DatabaseConstraintTests(PostgresFixture fixture)
     {
         return scenario switch
         {
-            "duplicate-user" => $"INSERT INTO roadtrips VALUES ({user}, 1)",
+            "duplicate-user" => $"INSERT INTO roadtrips (user_id) VALUES ({user})",
             "duplicate-country" => $"INSERT INTO roadtrip_countries (user_id, cca3, position) VALUES ({user}, {FranceCountryCode}, 2)",
             "duplicate-position" => $"INSERT INTO roadtrip_countries (user_id, cca3, position) VALUES ({user}, {SpainCountryCode}, 1)",
             "unknown-country" => $"INSERT INTO roadtrip_countries (user_id, cca3, position) VALUES ({user}, {UnknownCountryCode}, 2)",
             "missing-user" => $"INSERT INTO roadtrip_countries (user_id, cca3, position) VALUES ({user + "-missing"}, {FranceCountryCode}, 1)",
             "zero-position" => $"INSERT INTO roadtrip_countries (user_id, cca3, position) VALUES ({user}, {SpainCountryCode}, 0)",
             "negative-position" => $"INSERT INTO roadtrip_countries (user_id, cca3, position) VALUES ({user}, {SpainCountryCode}, -1)",
-            "zero-version" => $"UPDATE roadtrips SET version=0 WHERE user_id={user}",
             _ => throw new ArgumentOutOfRangeException(nameof(scenario))
         };
     }

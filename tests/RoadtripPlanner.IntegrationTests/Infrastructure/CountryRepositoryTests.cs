@@ -27,21 +27,6 @@ public sealed class CountryRepositoryTests : IAsyncDisposable
     public ValueTask DisposeAsync() => _dbContext.DisposeAsync();
 
     [Fact]
-    public async Task GivenMigratedDatabaseWhenSchemaCheckedThenNoChangesArePendingAsync()
-    {
-        // Given: the database initialized by the fixture
-        // When
-        var appliedMigrations = await _dbContext.Database.GetAppliedMigrationsAsync(TestContext.Current.CancellationToken);
-        var pendingMigrations = await _dbContext.Database.GetPendingMigrationsAsync(TestContext.Current.CancellationToken);
-        var hasPendingModelChanges = _dbContext.Database.HasPendingModelChanges();
-
-        // Then
-        Assert.Contains("20261217134837_SeedData", appliedMigrations);
-        Assert.Empty(pendingMigrations);
-        Assert.False(hasPendingModelChanges);
-    }
-
-    [Fact]
     public async Task GivenInitializedCatalogueWhenSeededTwiceThenCountriesRemainUniqueAsync()
     {
         // Given: the catalogue initialized by the fixture

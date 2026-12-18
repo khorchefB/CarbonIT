@@ -38,8 +38,7 @@ public sealed class PostgresFixture : IAsyncLifetime
     private async Task InitializeDatabaseSchemaAsync()
     {
         await using var dbContext = CreateDbContext();
-        await dbContext.Database.MigrateAsync();
-        await new CountriesSeeder(dbContext).SeedAsync();
+        await new DatabaseInitializer(dbContext, new CountriesSeeder(dbContext)).InitializeAsync();
     }
 
     public RoadtripDbContext CreateDbContext()
