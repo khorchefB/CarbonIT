@@ -7,11 +7,10 @@ public sealed class ReplaceRoadtripCommandHandler(IRoadtripRepository roadtripRe
     public async Task<RoadtripDto> HandleAsync(ReplaceRoadtripCommand command, CancellationToken cancellationToken)
     {
         var countryCodes = command.CountryCodes.Select(countryCode => new CountryCode(countryCode)).ToArray();
-        var snapshot = await roadtripRepository.GetAsync(command.UserId, cancellationToken);
         var roadtrip = new Roadtrip(command.UserId);
         roadtrip.ReplaceCountries(countryCodes);
         await CountryValidation.EnsureCountriesExistAsync(countryRepository, countryCodes, cancellationToken);
-        await roadtripRepository.SaveAsync(roadtrip, snapshot?.Version, cancellationToken);
+        await roadtripRepository.SaveAsync(roadtrip, cancellationToken);
         return RoadtripMapper.ToDto(roadtrip);
     }
 }

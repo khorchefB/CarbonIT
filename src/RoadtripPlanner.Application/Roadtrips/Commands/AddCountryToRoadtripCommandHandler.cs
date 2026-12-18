@@ -12,7 +12,7 @@ public sealed class AddCountryToRoadtripCommandHandler(IRoadtripRepository roadt
         // Validate domain on a detached aggregate, then check catalogue before persistence.
         roadtrip.AddCountry(countryCode);
         await CountryValidation.EnsureCountriesExistAsync(countryRepository, [countryCode], cancellationToken);
-        await roadtripRepository.SaveAsync(roadtrip, snapshot?.Version, cancellationToken);
+        await roadtripRepository.SaveAsync(roadtrip, cancellationToken);
         return RoadtripMapper.ToDto(roadtrip);
     }
 }

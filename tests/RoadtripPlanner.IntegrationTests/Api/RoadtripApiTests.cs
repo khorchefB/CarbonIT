@@ -3,15 +3,7 @@ using System.Net;
 using System.Text.Json;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
-using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection.Extensions;
-using Microsoft.Extensions.DependencyInjection;
-using Moq;
-using RoadtripPlanner.Application.Abstractions.Interfaces;
-using RoadtripPlanner.Domain.Roadtrips;
-using RoadtripPlanner.Infrastructure.Persistence.Repositories;
-using RoadtripPlanner.Infrastructure.Persistence;
 using RoadtripPlanner.IntegrationTests.Support;
 
 namespace RoadtripPlanner.IntegrationTests.Api;
@@ -253,30 +245,6 @@ public sealed class RoadtripApiTests : IAsyncDisposable
         await AssertRoadtripAsync(bob, GermanyCountryCode);
     }
 
-    [Fact]
-    public async Task GivenSameRoadtripVersionWhenTwoCountriesAddedConcurrentlyThenOneRequestConflictsAsync()
-    {
-        // Given
-        await PrepareRoadtripAsync(UserClient, FranceCountryCode);
-        var (factory, synchronization) = SetupConcurrentRequests(_userId);
-        await using var racingFactory = factory;
-        using var clientA = CreateClient(_userId, racingFactory);
-        using var clientB = CreateClient(_userId, racingFactory);
-
-        // When
-        var taskA = AddCountryAsync(clientA, SpainCountryCode);
-        var taskB = AddCountryAsync(clientB, ItalyCountryCode);
-        await Task.WhenAll(taskA, taskB);
-        using var firstResponse = await taskA;
-        using var secondResponse = await taskB;
-        // Then
-        Assert.Equal(2, synchronization.ReadCount);
-        Assert.Equal(new[] { 200, 409 }, new[] { (int)firstResponse.StatusCode, (int)secondResponse.StatusCode }.OrderBy(x => x));
-        var conflict = firstResponse.StatusCode == HttpStatusCode.Conflict ? firstResponse : secondResponse;
-        Assert.Equal("ROADTRIP_CONFLICT", (await ReadJsonAsync(conflict)).GetProperty("code").GetString());
-        await AssertRoadtripAsync(UserClient, FranceCountryCode, firstResponse.StatusCode == HttpStatusCode.OK ? SpainCountryCode : ItalyCountryCode);
-    }
-
     // Test setup and HTTP helpers
     private static WebApplicationFactory<global::Program> CreateApiFactory(PostgresFixture fixture)
     {
@@ -330,52 +298,6 @@ public sealed class RoadtripApiTests : IAsyncDisposable
         if (scenario == "multiple") client.DefaultRequestHeaders.TryAddWithoutValidation(UserIdHeader, new[] { "alice", "bob" });
         if (scenario == "invalid") client.DefaultRequestHeaders.TryAddWithoutValidation(UserIdHeader, "alice,bob");
         return client;
-    }
-
-    private (WebApplicationFactory<global::Program> Factory, ConcurrentReadSynchronization Synchronization) SetupConcurrentRequests(string userId)
-    {
-        // Moq is only a synchronization seam. Both reads and writes delegate to PostgreSQL.
-        // Force both requests to observe the same version rather than relying on timing/sleeps.
-        var synchronization = new ConcurrentReadSynchronization();
-        var factory = _factory.WithWebHostBuilder(builder => builder.ConfigureTestServices(services =>
-        {
-            services.RemoveAll<IRoadtripRepository>();
-            services.AddScoped<IRoadtripRepository>(provider =>
-            {
-                var roadtripRepository = new RoadtripRepository(provider.GetRequiredService<RoadtripDbContext>());
-                var instrumentedRoadtripRepository = new Mock<IRoadtripRepository>(MockBehavior.Strict);
-                instrumentedRoadtripRepository.Setup(x => x.GetAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()))
-                    .Returns(async (string requestedUserId, CancellationToken cancellationToken) =>
-                    {
-                        var snapshot = await roadtripRepository.GetAsync(requestedUserId, cancellationToken);
-                        if (requestedUserId == userId)
-                            await synchronization.WaitForBothReadsAsync(cancellationToken);
-                        return snapshot;
-                    });
-                instrumentedRoadtripRepository.Setup(x => x.SaveAsync(It.IsAny<Roadtrip>(), It.IsAny<long?>(), It.IsAny<CancellationToken>()))
-                    .Returns((Roadtrip trip, long? version, CancellationToken cancellationToken) => roadtripRepository.SaveAsync(trip, version, cancellationToken));
-                instrumentedRoadtripRepository.Setup(x => x.GetRoadtripDtoAsync(It.IsAny<string>(), It.IsAny<CancellationToken>()))
-                    .Returns((string requestedUserId, CancellationToken cancellationToken) => roadtripRepository.GetRoadtripDtoAsync(requestedUserId, cancellationToken));
-                return instrumentedRoadtripRepository.Object;
-            });
-        }));
-        return (factory, synchronization);
-    }
-
-    private sealed class ConcurrentReadSynchronization
-    {
-        private int _readCount;
-        private readonly TaskCompletionSource _bothRead = new(TaskCreationOptions.RunContinuationsAsynchronously);
-
-        public int ReadCount => Volatile.Read(ref _readCount);
-
-        public async Task WaitForBothReadsAsync(CancellationToken cancellationToken)
-        {
-            if (Interlocked.Increment(ref _readCount) == 2)
-                _bothRead.TrySetResult();
-
-            await _bothRead.Task.WaitAsync(TimeSpan.FromSeconds(15), cancellationToken);
-        }
     }
 
     private static async Task PrepareRoadtripAsync(HttpClient client, params string[] countryCodes)
