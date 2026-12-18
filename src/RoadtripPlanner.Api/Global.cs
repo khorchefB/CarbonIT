@@ -9,3 +9,6 @@ global using RoadtripPlanner.Api;
 global using RoadtripPlanner.Application;
 global using RoadtripPlanner.Infrastructure;
 global using RoadtripPlanner.Infrastructure.Persistence;
+global using Microsoft.AspNetCore.Diagnostics;
+global using RoadtripPlanner.Application.Exception;
+global using RoadtripPlanner.Domain.Exception;
