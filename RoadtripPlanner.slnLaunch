@@ -5,6 +5,10 @@
       {
         "Path": "src\\RoadtripPlanner.Api\\RoadtripPlanner.Api.csproj",
         "Action": "Start"
+      },
+      {
+        "Path": "RoadtripPlanner.Database.dcproj",
+        "Action": "StartWithoutDebugging"
       }
     ]
   }

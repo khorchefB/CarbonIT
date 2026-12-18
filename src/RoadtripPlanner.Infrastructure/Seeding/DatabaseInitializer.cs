@@ -11,7 +11,6 @@ public sealed class DatabaseInitializer(
         CancellationToken cancellationToken = default)
     {
         await dbContext.Database.MigrateAsync(cancellationToken);
-
         await countriesSeeder.SeedAsync(cancellationToken);
     }
 }

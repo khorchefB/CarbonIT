@@ -10,4 +10,7 @@
     <Project Path="tests/RoadtripPlanner.Application.UnitTests/RoadtripPlanner.Application.UnitTests.csproj" />
     <Project Path="tests/RoadtripPlanner.IntegrationTests/RoadtripPlanner.IntegrationTests.csproj" />
   </Folder>
+  <Project Path="RoadtripPlanner.Database.dcproj">
+    <Build />
+  </Project>
 </Solution>
