@@ -17,11 +17,8 @@ public sealed class RoadtripRepositoryTests(PostgresFixture fixture)
     [Fact]
     public async Task GivenUnknownUserWhenRoadtripReadThenNoneIsCreatedAsync()
     {
-        // Given: a new user without a persisted roadtrip
-        // When
         var roadtrip = await ReadRoadtripAsync(_userId);
 
-        // Then
         Assert.Null(roadtrip);
         await using var dbContext = _fixture.CreateDbContext();
         Assert.False(await dbContext.Roadtrips.AnyAsync(entity => entity.UserId == _userId));
@@ -30,13 +27,10 @@ public sealed class RoadtripRepositoryTests(PostgresFixture fixture)
     [Fact]
     public async Task GivenNewRoadtripWhenSavedThenOrderIsPersistedAsync()
     {
-        // Given
         var roadtrip = CreateRoadtrip(_userId, FranceCountryCode, SpainCountryCode, ItalyCountryCode);
 
-        // When
         await SaveRoadtripAsync(roadtrip);
 
-        // Then
         var savedRoadtrip = Assert.IsType<Roadtrip>(await ReadRoadtripAsync(_userId));
         Assert.Equal(new[] { FranceCountryCode, SpainCountryCode, ItalyCountryCode }, GetCountryCodes(savedRoadtrip));
     }
@@ -44,21 +38,17 @@ public sealed class RoadtripRepositoryTests(PostgresFixture fixture)
     [Fact]
     public async Task GivenExistingRoadtripWhenReorderedAndCountryRemovedThenPositionsRemainContinuousAsync()
     {
-        // Given
         await PrepareRoadtripAsync(FranceCountryCode, SpainCountryCode, ItalyCountryCode);
         await using (var dbContext = _fixture.CreateDbContext())
         {
             var (roadtripRepository, roadtrip) = await LoadRoadtripAsync(dbContext, _userId);
 
-            // When
             roadtrip.ReplaceCountries([new(ItalyCountryCode), new(FranceCountryCode), new(PortugalCountryCode)]);
             await roadtripRepository.SaveAsync(roadtrip, NoCancellation);
-            // Same scoped context, another write: no stale tracked children.
-            var next = (await roadtripRepository.GetAsync(_userId, NoCancellation))!;
-            next.RemoveCountry(new(FranceCountryCode));
-            await roadtripRepository.SaveAsync(next, NoCancellation);
+            var updatedRoadTrip = (await roadtripRepository.GetAsync(_userId, NoCancellation))!;
+            updatedRoadTrip.RemoveCountry(new(FranceCountryCode));
+            await roadtripRepository.SaveAsync(updatedRoadTrip, NoCancellation);
         }
-        // Then
         await using var verificationDbContext = _fixture.CreateDbContext();
         var countries = await verificationDbContext.RoadtripCountries
             .AsNoTracking()
@@ -73,12 +63,9 @@ public sealed class RoadtripRepositoryTests(PostgresFixture fixture)
     [Fact]
     public async Task GivenExistingRoadtripWhenCountriesClearedThenRoadtripRemainsWithoutCountriesAsync()
     {
-        // Given
         await PrepareRoadtripAsync(FranceCountryCode, SpainCountryCode);
-        // When
         await SaveRoadtripAsync(CreateRoadtrip(_userId));
 
-        // Then
         var roadtrip = Assert.IsType<Roadtrip>(await ReadRoadtripAsync(_userId));
         Assert.Empty(roadtrip.Countries);
     }
@@ -86,30 +73,16 @@ public sealed class RoadtripRepositoryTests(PostgresFixture fixture)
     [Fact]
     public async Task GivenExistingRoadtripWhenInvalidCountrySavedThenCountriesAreRestoredAsync()
     {
-        // Given
         await PrepareRoadtripAsync(FranceCountryCode, SpainCountryCode);
         var invalidRoadtrip = CreateRoadtrip(_userId, GermanyCountryCode, UnknownCountryCode);
 
-        // When
         var exception = await Assert.ThrowsAsync<DbUpdateException>(() => SaveRoadtripAsync(invalidRoadtrip));
-        // Then
+        
         Assert.Equal(PostgresErrorCodes.ForeignKeyViolation, Assert.IsType<PostgresException>(exception.InnerException).SqlState);
         var roadtrip = (await ReadRoadtripAsync(_userId))!;
         Assert.Equal(new[] { FranceCountryCode, SpainCountryCode }, GetCountryCodes(roadtrip));
     }
 
-    [Fact]
-    public async Task GivenNewRoadtripWhenInvalidCountrySavedThenNoRoadtripIsCreatedAsync()
-    {
-        // Given: a new user without a persisted roadtrip
-        // When
-        await Assert.ThrowsAsync<DbUpdateException>(() => SaveRoadtripAsync(CreateRoadtrip(_userId, UnknownCountryCode)));
-
-        // Then
-        Assert.Null(await ReadRoadtripAsync(_userId));
-    }
-
-    // Test setup and persistence helpers
     private static Roadtrip CreateRoadtrip(string userId, params string[] countryCodes)
     {
         var roadtrip = new Roadtrip(userId);

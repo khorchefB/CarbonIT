@@ -6,119 +6,128 @@ namespace RoadtripPlanner.Domain.UnitTests;
 public sealed class RoadtripTests
 {
     private const string UserId = "user-1";
-    private readonly Roadtrip _roadtrip = new(UserId);
 
-    private void PrepareRoadtrip(params string[] countryCodes)
-        => _roadtrip.ReplaceCountries(countryCodes.Select(countryCode => new CountryCode(countryCode)));
-    private static string[] Values(Roadtrip roadtrip) => roadtrip.Countries.Select(c => c.Value).ToArray();
+    private static string[] GetRoadTripValues(Roadtrip roadtrip) => roadtrip.Countries.Select(c => c.Value).ToArray();
 
-    [Fact] public void NewRoadtrip_IsEmpty() => Assert.Empty(_roadtrip.Countries);
-
-    [Theory] [InlineData(null)] [InlineData("")] [InlineData(" ")]
-    public void Constructor_RejectsMissingUserId(string? userId) => Assert.ThrowsAny<ArgumentException>(() => new Roadtrip(userId!));
+    private static void PrepareRoadtrip(Roadtrip roadtrip, params string[] countryCodes)
+        => roadtrip.ReplaceCountries(countryCodes.Select(countryCode => new CountryCode(countryCode)));
 
     [Fact]
-    public void AddCountry_AppendsInOrder()
+    public void GivenValidUserIdWhenRoadtripIsCreatedThenCountriesAreEmpty()
     {
-        PrepareRoadtrip(FranceCountryCode, SpainCountryCode);
-        _roadtrip.AddCountry(new(ItalyCountryCode));
-        Assert.Equal(new[] { FranceCountryCode, SpainCountryCode, ItalyCountryCode }, Values(_roadtrip));
+        var roadtrip = new Roadtrip(UserId);
+
+        Assert.Equal(UserId, roadtrip.UserId);
+        Assert.Empty(roadtrip.Countries);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData(" ")]
+    public void GivenMissingUserIdWhenRoadtripIsCreatedThenThrows(string? userId)
+         =>  Assert.ThrowsAny<ArgumentException>(() => new Roadtrip(userId!));
+
+    [Fact]
+    public void GivenRoadtripWhenCountryIsAddedThenItIsAppendedInOrder()
+    {
+        var roadtrip = new Roadtrip(UserId);
+        PrepareRoadtrip(roadtrip, FranceCountryCode, SpainCountryCode);
+
+        roadtrip.AddCountry(new(ItalyCountryCode));
+
+        Assert.Equal(new[] { FranceCountryCode, SpainCountryCode, ItalyCountryCode }, GetRoadTripValues(roadtrip));
     }
 
     [Fact]
-    public void AddCountry_DuplicateDoesNotMutateState()
+    public void GivenRoadtripWhenDuplicateCountryIsAddedThenThrowsWithoutChangingState()
     {
-        PrepareRoadtrip(FranceCountryCode, SpainCountryCode);
-        Assert.Throws<DuplicateCountryException>(() => _roadtrip.AddCountry(new(LowercaseFranceCountryCode)));
-        Assert.Equal(new[] { FranceCountryCode, SpainCountryCode }, Values(_roadtrip));
-    }
+        var roadtrip = new Roadtrip(UserId);
+        PrepareRoadtrip(roadtrip, FranceCountryCode, SpainCountryCode);
 
-    [Theory] [InlineData(FranceCountryCode, SpainCountryCode, ItalyCountryCode)]
-    [InlineData(SpainCountryCode, FranceCountryCode, ItalyCountryCode)]
-    [InlineData(ItalyCountryCode, FranceCountryCode, SpainCountryCode)]
-    public void RemoveCountry_PreservesRelativeOrder(string countryCode, string firstExpectedCountryCode, string secondExpectedCountryCode)
-    {
-        PrepareRoadtrip(FranceCountryCode, SpainCountryCode, ItalyCountryCode);
-        Assert.True(_roadtrip.RemoveCountry(new(countryCode)));
-        Assert.Equal(new[] { firstExpectedCountryCode, secondExpectedCountryCode }, Values(_roadtrip));
+        Assert.Throws<DuplicateCountryException>(() => roadtrip.AddCountry(new(LowercaseFranceCountryCode)));
+        Assert.Equal(new[] { FranceCountryCode, SpainCountryCode }, GetRoadTripValues(roadtrip));
     }
 
     [Fact]
-    public void RemoveCountry_AbsentIsNoOp()
+    public void GivenRoadtripWhenCountriesAreRemovedThenOrderAndMembershipAreUpdated()
     {
-        PrepareRoadtrip(FranceCountryCode);
-        Assert.False(_roadtrip.RemoveCountry(new(SpainCountryCode)));
-        Assert.Equal(new[] { FranceCountryCode }, Values(_roadtrip));
+        var roadtrip = new Roadtrip(UserId);
+        PrepareRoadtrip(roadtrip, FranceCountryCode, SpainCountryCode, ItalyCountryCode);
+
+        Assert.True(roadtrip.RemoveCountry(new(SpainCountryCode)));
+        Assert.Equal(new[] { FranceCountryCode, ItalyCountryCode }, GetRoadTripValues(roadtrip));
+
+        Assert.True(roadtrip.RemoveCountry(new(FranceCountryCode)));
+        Assert.Equal(new[] { ItalyCountryCode }, GetRoadTripValues(roadtrip));
+
+        Assert.True(roadtrip.RemoveCountry(new(ItalyCountryCode)));
+        Assert.Empty(roadtrip.Countries);
+
+        Assert.False(roadtrip.RemoveCountry(new(SpainCountryCode)));
+        Assert.Empty(roadtrip.Countries);
     }
 
     [Fact]
-    public void RemoveCountry_LastCountryLeavesEmptyTrip()
+    public void GivenRoadtripWhenCountriesAreReplacedThenNewOrderIsUsedOrCleared()
     {
-        PrepareRoadtrip(FranceCountryCode);
-        Assert.True(_roadtrip.RemoveCountry(new(FranceCountryCode)));
-        Assert.Empty(_roadtrip.Countries);
+        var roadtrip = new Roadtrip(UserId);
+        PrepareRoadtrip(roadtrip, FranceCountryCode, SpainCountryCode, ItalyCountryCode);
+
+        roadtrip.ReplaceCountries([new(ItalyCountryCode), new(FranceCountryCode), new(PortugalCountryCode)]);
+        Assert.Equal(new[] { ItalyCountryCode, FranceCountryCode, PortugalCountryCode }, GetRoadTripValues(roadtrip));
+
+        roadtrip.ReplaceCountries([]);
+        Assert.Empty(roadtrip.Countries);
     }
 
     [Fact]
-    public void ReplaceCountries_UsesNewOrder()
+    public void GivenRoadtripWhenReplacementIsInvalidThenPreviousCountriesArePreserved()
     {
-        PrepareRoadtrip(FranceCountryCode, SpainCountryCode, ItalyCountryCode);
-        _roadtrip.ReplaceCountries([new(ItalyCountryCode), new(FranceCountryCode), new(PortugalCountryCode)]);
-        Assert.Equal(new[] { ItalyCountryCode, FranceCountryCode, PortugalCountryCode }, Values(_roadtrip));
-    }
+        var roadtrip = new Roadtrip(UserId);
+        PrepareRoadtrip(roadtrip, FranceCountryCode, SpainCountryCode);
 
-    [Fact]
-    public void ReplaceCountries_EmptyClearsTrip()
-    {
-        PrepareRoadtrip(FranceCountryCode);
-        _roadtrip.ReplaceCountries([]);
-        Assert.Empty(_roadtrip.Countries);
-    }
+        Assert.Throws<DuplicateCountryException>(() => roadtrip.ReplaceCountries([new(ItalyCountryCode), new(LowercaseItalyCountryCode)]));
+        Assert.Equal(new[] { FranceCountryCode, SpainCountryCode }, GetRoadTripValues(roadtrip));
 
-    [Fact]
-    public void ReplaceCountries_DuplicatePreservesPreviousState()
-    {
-        PrepareRoadtrip(FranceCountryCode, SpainCountryCode);
-        Assert.Throws<DuplicateCountryException>(() => _roadtrip.ReplaceCountries([new(ItalyCountryCode), new(LowercaseItalyCountryCode)]));
-        Assert.Equal(new[] { FranceCountryCode, SpainCountryCode }, Values(_roadtrip));
-    }
+        Assert.Throws<ArgumentNullException>(() => roadtrip.ReplaceCountries([new(ItalyCountryCode), null!]));
+        Assert.Equal(new[] { FranceCountryCode, SpainCountryCode }, GetRoadTripValues(roadtrip));
 
-    [Fact]
-    public void ReplaceCountries_NullCountryPreservesPreviousState()
-    {
-        PrepareRoadtrip(FranceCountryCode);
-        Assert.Throws<ArgumentNullException>(() => _roadtrip.ReplaceCountries([new(SpainCountryCode), null!]));
-        Assert.Equal(new[] { FranceCountryCode }, Values(_roadtrip));
-    }
-
-    [Fact]
-    public void ReplaceCountries_EnumerationFailurePreservesPreviousState()
-    {
-        PrepareRoadtrip(FranceCountryCode);
+        // lol
         static IEnumerable<CountryCode> Broken()
         {
             yield return new(SpainCountryCode);
             throw new InvalidOperationException();
         }
-        Assert.Throws<InvalidOperationException>(() => _roadtrip.ReplaceCountries(Broken()));
-        Assert.Equal(new[] { FranceCountryCode }, Values(_roadtrip));
+
+        Assert.Throws<InvalidOperationException>(() => roadtrip.ReplaceCountries(Broken()));
+        Assert.Equal(new[] { FranceCountryCode, SpainCountryCode }, GetRoadTripValues(roadtrip));
     }
 
     [Fact]
-    public void Countries_CannotBeMutatedFromOutside()
+    public void GivenRoadtripWhenNullArgumentsArePassedThenThrowsWithoutChangingState()
     {
-        PrepareRoadtrip(FranceCountryCode);
-        var list = Assert.IsAssignableFrom<IList<CountryCode>>(_roadtrip.Countries);
-        Assert.Throws<NotSupportedException>(() => list.Add(new(SpainCountryCode)));
-        Assert.Equal(new[] { FranceCountryCode }, Values(_roadtrip));
+        var roadtrip = new Roadtrip(UserId);
+        PrepareRoadtrip(roadtrip, FranceCountryCode);
+
+        Assert.Throws<ArgumentNullException>(() => roadtrip.AddCountry(null!));
+        Assert.Throws<ArgumentNullException>(() => roadtrip.RemoveCountry(null!));
+        Assert.Throws<ArgumentNullException>(() => roadtrip.ReplaceCountries(null!));
+        Assert.Equal(new[] { FranceCountryCode }, GetRoadTripValues(roadtrip));
     }
 
     [Fact]
-    public void ReplaceCountries_CopiesInputCollection()
+    public void GivenRoadtripWhenCountriesAreExposedOrInputIsChangedThenStateRemainsProtected()
     {
-        var input = new List<CountryCode> { new(FranceCountryCode) };
-        _roadtrip.ReplaceCountries(input);
-        input.Clear();
-        Assert.Single(_roadtrip.Countries);
+        var roadtrip = new Roadtrip(UserId);
+        var countriesCodes = new List<CountryCode> { new(FranceCountryCode) };
+
+        roadtrip.ReplaceCountries(countriesCodes);
+        countriesCodes.Clear();
+
+        Assert.Single(roadtrip.Countries);
+        var countries = Assert.IsAssignableFrom<IList<CountryCode>>(roadtrip.Countries);
+        Assert.Throws<NotSupportedException>(() => countries.Add(new(SpainCountryCode)));
+        Assert.Equal(new[] { FranceCountryCode }, GetRoadTripValues(roadtrip));
     }
 }

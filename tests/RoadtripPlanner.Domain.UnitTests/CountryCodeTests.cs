@@ -6,20 +6,42 @@ public sealed class CountryCodeTests
 {
     [Theory]
     [InlineData(LowercaseFranceCountryCode, FranceCountryCode)]
-    [InlineData("Esp", SpainCountryCode)]
+    [InlineData(LowercaseSpainCountryCode, SpainCountryCode)]
     [InlineData(ItalyCountryCode, ItalyCountryCode)]
-    public void Constructor_NormalizesValidCode(string input, string expected) => Assert.Equal(expected, new CountryCode(input).Value);
+    public void GivenValidCountryCodeWhenConstructedThenNormalizesValue(string input, string expected)
+    {
+        var countryCode = new CountryCode(input);
+        var value = countryCode.Value;
+
+        Assert.Equal(expected, value);
+        Assert.Equal(expected, countryCode.ToString());
+    }
 
     [Theory]
-    [InlineData(null)] [InlineData("")] [InlineData(" ")] [InlineData("FR")] [InlineData("FRAN")]
-    [InlineData("123")] [InlineData(InvalidCountryCode)] [InlineData("F A")] [InlineData("ÉSP")] [InlineData(" FRA")]
-    public void Constructor_RejectsInvalidCode(string? value) => Assert.Throws<InvalidCountryCodeException>(() => new CountryCode(value));
+    [InlineData(null)] 
+    [InlineData("")] 
+    [InlineData(" ")] 
+    [InlineData("FR")] 
+    [InlineData("FRAN")]
+    [InlineData("123")] 
+    [InlineData(InvalidCountryCode)] 
+    [InlineData("F A")] 
+    [InlineData("ÉSP")] 
+    [InlineData(" FRA")]
+    public void GivenInvalidCountryCodeWhenConstructedThenThrows(string? value)
+    {
+        Assert.Throws<InvalidCountryCodeException>(() => new CountryCode(value));
+    }
 
     [Fact]
-    public void Equality_IsByNormalizedValue()
+    public void GivenEquivalentNormalizedCountryCodesWhenComparedThenAreEqual()
     {
-        Assert.Equal(new CountryCode(LowercaseFranceCountryCode), new CountryCode(FranceCountryCode));
-        Assert.Equal(new CountryCode(LowercaseFranceCountryCode).GetHashCode(), new CountryCode(FranceCountryCode).GetHashCode());
-        Assert.NotEqual(new CountryCode(FranceCountryCode), new CountryCode(SpainCountryCode));
+        var lowercaseFrance = new CountryCode(LowercaseFranceCountryCode);
+        var france = new CountryCode(FranceCountryCode);
+        var spain = new CountryCode(SpainCountryCode);
+
+        Assert.Equal(lowercaseFrance, france);
+        Assert.Equal(lowercaseFrance.GetHashCode(), france.GetHashCode());
+        Assert.NotEqual(france, spain);
     }
 }
