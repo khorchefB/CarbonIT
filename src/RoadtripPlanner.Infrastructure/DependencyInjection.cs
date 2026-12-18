@@ -1,8 +1,3 @@
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using RoadtripPlanner.Infrastructure.Persistence.Repositories;
-using RoadtripPlanner.Infrastructure.Seeding;
-
 namespace RoadtripPlanner.Infrastructure;
 
 public static class DependencyInjection

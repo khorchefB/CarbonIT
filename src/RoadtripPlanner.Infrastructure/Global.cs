@@ -10,3 +10,7 @@ global using RoadtripCountry = RoadtripPlanner.Infrastructure.Persistence.Entiti
 global using Microsoft.EntityFrameworkCore.Infrastructure;
 global using Microsoft.EntityFrameworkCore.Migrations;
 global using RoadtripPlanner.Infrastructure.Persistence.Entities;
+global using Microsoft.Extensions.Configuration;
+global using Microsoft.Extensions.DependencyInjection;
+global using RoadtripPlanner.Infrastructure.Persistence.Repositories;
+global using RoadtripPlanner.Infrastructure.Seeding;

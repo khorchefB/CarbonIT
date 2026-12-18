@@ -5,7 +5,6 @@ public sealed class RoadtripRepository(RoadtripDbContext dbContext) : IRoadtripR
 {
     public async Task<RoadtripSnapshot?> GetAsync(string userId, CancellationToken cancellationToken)
     {
-        // One statement: the version and ordered children share the same database snapshot.
         var persistedRoadtrip = await dbContext.Roadtrips.AsNoTracking().AsSingleQuery().Include(x => x.Countries)
             .SingleOrDefaultAsync(x => x.UserId == userId, cancellationToken);
         if (persistedRoadtrip is null) return null;
@@ -22,10 +21,7 @@ public sealed class RoadtripRepository(RoadtripDbContext dbContext) : IRoadtripR
         return new(countries);
     }
 
-    public async Task SaveAsync(
-    Roadtrip roadtrip,
-    long? expectedVersion,
-    CancellationToken cancellationToken)
+    public async Task SaveAsync(Roadtrip roadtrip, long? expectedVersion, CancellationToken cancellationToken)
     {
         await using var transaction = await dbContext.Database
             .BeginTransactionAsync(cancellationToken);
@@ -68,10 +64,7 @@ public sealed class RoadtripRepository(RoadtripDbContext dbContext) : IRoadtripR
         }
     }
 
-    private async Task<int> ClaimRoadtripAsync(
-    Roadtrip roadtrip,
-    long? expectedVersion,
-    CancellationToken cancellationToken)
+    private async Task<int> ClaimRoadtripAsync(Roadtrip roadtrip, long? expectedVersion, CancellationToken cancellationToken)
     {
         if (expectedVersion is null)
         {
