@@ -4,7 +4,9 @@ API REST de planification de voyages — exercice Carbon IT. .NET 10 LTS, EF Cor
 
 ## Lancement et configuration
 
-Prérequis : Docker avec Compose v2, ports 8080 et 5432 libres, accès aux registres publics et à NuGet. Aucun compte ni clé externe.
+Prérequis :
+- Se mettre à la racine de la solution,
+- Docker avec Compose v2, ports 8080 et 5432 libres, accès aux registres publics et à NuGet. Aucun compte ni clé externe.
 
 ```bash
 docker compose up --build
