@@ -25,16 +25,6 @@ Compose démarre PostgreSQL, exécute les tests sur une base isolée puis lance 
    - `RoadtripPlanner.Api` : démarrer avec débogage.
 3. Appuyer sur F5. PostgreSQL tourne dans Docker et l'API s'exécute localement sur `http://localhost:8080`.
 
-Si le démarrage automatique échoue, lancer PostgreSQL manuellement depuis la racine de la solution :
-
-```bash
-docker compose down
-docker compose -f compose.deploy.yaml down
-docker compose -f compose.debug.yml up -d --wait
-```
-
-Une fois PostgreSQL disponible (`healthy`), sélectionner uniquement `RoadtripPlanner.Api` comme projet de démarrage et appuyer sur F5. En cas d'erreur, consulter la fenêtre **Sortie > Container Tools** de Visual Studio.
-
 Arrêter la base de debug : `docker compose -f compose.debug.yml down` (données conservées).
 
 ## Endpoints
@@ -62,7 +52,7 @@ Pagination : `items`, `page`, `pageSize`, `totalCount`, `totalPages`. Exemple Ro
 |---|---:|---|
 | `Domain.UnitTests` | 25 | Invariants et comportements métier (xUnit) |
 | `Application.UnitTests` | 17 | Commands et Queries (xUnit, Moq) |
-| `IntegrationTests` | 40 | API HTTP, persistance, isolation, contraintes SQL et rollback (xUnit, WebApplicationFactory, PostgreSQL) |
+| `IntegrationTests` | 40 | persistance, isolation, contraintes SQL et rollback (xUnit, WebApplicationFactory, PostgreSQL) |
 
 Les tests sont exécutés automatiquement par `docker compose up --build`. Pour les lancer seuls :
 
@@ -87,7 +77,7 @@ Le parcours utilise un itinéraire de test dédié. Exécuter uniquement sur une
 - **Architecture :** Clean Architecture, DDD léger (`Roadtrip`, `CountryCode`), CQRS sans MediatR. Mappings manuels et repository centré sur l'agrégat, réutilisé en lecture et en écriture pour limiter la complexité.
 - **Persistance :** contraintes PostgreSQL et transaction EF Core pour préserver l'intégrité de l'itinéraire. Pas de versionnement optimiste : des écritures simultanées peuvent entrer en conflit ou écraser une modification. Seed sur catalogue vide, avec JSON fiable et une seule instance d'initialisation.
 - **HTTP :** 200 retourne la représentation ; 204 confirme la suppression, même si le pays est absent ; 400 pour entrée invalide, 422 pour pays inconnu, 409 pour doublon, 500 pour erreur inattendue sans détail technique. Itinéraire absent retourné vide, doublons interdits, ordre à partir de 1.
-- **Isolation :** filtrage par `X-User-ID` et `Cache-Control: no-store`. L'identité déclarée imposée par le sujet ne constitue pas une authentification réelle.
+
 
 ### Ce que je ferais avec plus de temps
 
@@ -99,4 +89,4 @@ Le parcours utilise un itinéraire de test dédié. Exécuter uniquement sur une
 
 ## Usage de l'IA
 
-ChatGPT : analyse du sujet, comparaison des architectures, génération et refactoring du code, des tests, de Docker et du README. Les choix ont été revus au fil des échanges (suppression du versionnement et des abstractions inutiles, simplification du seed, des repositories et de Postman). Contrôles statiques des contrats, du catalogue et des références. Compilation et tests de cette dernière révision à confirmer sur le poste de développement.
+ChatGPT : analyse du sujet, comparaison des architectures, génération et refactoring du code, des tests, de Docker et du README. Les choix ont été revus au fil des échanges (suppression du versionnement et des abstractions inutiles, simplification du seed, des repositories et de Postman). Contrôles statiques des contrats, du catalogue et des références.
