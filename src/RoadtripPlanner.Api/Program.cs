@@ -10,7 +10,6 @@ builder.Services.AddInfrastructure(builder.Configuration);
 
 var app = builder.Build();
 app.UseExceptionHandler();
-// Private representations must not be stored by shared HTTP caches.
 app.UseMiddleware<RoadtripCacheControlMiddleware>();
 app.MapOpenApi();
 app.MapControllers();
