@@ -121,9 +121,9 @@ Le parcours utilise un itinéraire de test dédié. Exécuter uniquement sur une
 
 - **Sécurité :** authentification JWT, autorisation fondée sur l'identité authentifiée.
 - **Persistance :** optimiser les accès à la base de données en enregistrant uniquement les pays ajoutés, supprimés ou dont la position a changé.
-- **API et observabilité :ajouter des logs structurés, des métriques et un healthcheck vérifiant la disponibilité de PostgreSQL.
-- **CI/CD : automatiser la compilation, les tests, l'analyse des vulnérabilités et le déploiement.
-- **Documentation : enrichir les contrats OpenAPI et proposer une interface interactive Swagger UI.
+- **API et observabilité :**ajouter des logs structurés, des métriques et un healthcheck vérifiant la disponibilité de PostgreSQL.
+- **CI/CD :** automatiser la compilation, les tests, l'analyse des vulnérabilités et le déploiement.
+- **Documentation :** enrichir les contrats OpenAPI et proposer une interface interactive Swagger UI.
  
 Ces évolutions répondraient à des besoins de production ; elles ne sont pas indispensables au périmètre actuel.
 
